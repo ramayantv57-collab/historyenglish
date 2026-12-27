@@ -44,9 +44,19 @@ async function research(topic) {
  if(sourceDocs.length<2)throw new Error("Not enough usable reference extracts; upload stopped.");
  const evidence=sourceDocs.map(function(s){return "SOURCE: "+s.title+"\nURL: "+s.url+"\nREFERENCE EXTRACT: "+s.extract;}).join("\n\n");
  const prompt="Create an educational history/geography short about: "+topic.title+". Use ONLY the factual evidence in the reference extracts below; do not add unsupported dates, quotes, statistics or causal claims. If sources disagree or evidence is insufficient, say so cautiously or return {error:'insufficient sources'}. These are encyclopedia references, not primary sources; do not describe them as primary sources. The sources array must use only the exact supplied titles and URLs.\n\n"+evidence+"\n\nWrite a 40-58 second YouTube Short for US/UK/European English viewers, natural warm American documentary narration. Return ONLY JSON with keys title, description, tags (8-15), hashtags (3), thumbnail_text (2-5 words), narration (100-135 words), sources (at least 2 objects with title/url copied exactly from supplied references), scenes (5-7 objects with heading, caption, visual_query for Wikimedia Commons, map_highlight array of real country/region names, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array). Use diagrams to explain concepts that photos cannot explain.";
- const e=await ai(prompt);
+ let e=await ai(prompt);
  if(e.error||!e.title||!e.narration||!Array.isArray(e.scenes)||e.scenes.length<4)throw new Error("Episode failed research quality checks");
- if(e.narration.trim().split(/\s+/).length<85)throw new Error("Narration is too short");
+ let narrationWords=String(e.narration).trim().split(/\s+/).filter(Boolean).length;
+ if(narrationWords<85) {
+  console.warn("Gemini returned only "+narrationWords+" narration words; requesting one fact-checked expansion.");
+  const repairPrompt="Expand ONLY the narration in this episode to 105-125 spoken words for a 40-58 second YouTube Short. Keep every factual claim within the supplied reference extracts. Do not add new facts, dates, statistics, quotes, or unsupported claims. Preserve the existing tone and topic. Return ONLY valid JSON with one key: narration.\n\nREFERENCE EXTRACTS:\n"+evidence+"\n\nCURRENT EPISODE:\n"+JSON.stringify(e);
+  const repaired=await ai(repairPrompt);
+  if(repaired&&typeof repaired.narration==="string") {
+   const repairedWords=repaired.narration.trim().split(/\s+/).filter(Boolean).length;
+   if(repairedWords>narrationWords){e.narration=repaired.narration;narrationWords=repairedWords;}
+  }
+ }
+ if(narrationWords<85)throw new Error("Narration is too short after one expansion attempt ("+narrationWords+" words); upload stopped to avoid an under-length Short.");
  e.sources=sourceDocs.slice(0,3).map(function(s){return {title:s.title,url:s.url};});
  return e;
 }
