@@ -25,11 +25,29 @@ async function ai(prompt) {
  const m=t.match(/\{[\s\S]*\}/); if(!m) throw new Error('Gemini response was not valid JSON: '+t.slice(0,300));
  return JSON.parse(m[0]);
 }
+async function wikipediaResearch(topic) {
+ const searchUrl=new URL("https://en.wikipedia.org/w/api.php");
+ searchUrl.search=new URLSearchParams({action:"query",list:"search",srsearch:topic.title,srlimit:"4",format:"json"});
+ const sr=await fetch(searchUrl.toString(),{headers:{"User-Agent":"HistoryShortsStudio/1.0 (automated educational video research)"}});
+ if(!sr.ok)throw new Error("Free research source search failed: HTTP "+sr.status);
+ const searchData=await sr.json(),hits=(searchData.query?.search||[]).slice(0,4);
+ if(hits.length<2)throw new Error("Not enough Wikipedia reference pages found; upload stopped.");
+ const detailUrl=new URL("https://en.wikipedia.org/w/api.php");
+ detailUrl.search=new URLSearchParams({action:"query",pageids:hits.map(x=>x.pageid).join("|"),prop:"extracts",exintro:"1",explaintext:"1",format:"json"});
+ const dr=await fetch(detailUrl.toString(),{headers:{"User-Agent":"HistoryShortsStudio/1.0 (automated educational video research)"}});
+ if(!dr.ok)throw new Error("Free research source retrieval failed: HTTP "+dr.status);
+ const detailData=await dr.json(),pages=detailData.query?.pages||{};
+ return hits.map(function(hit){const page=pages[String(hit.pageid)];return {title:hit.title,url:"https://en.wikipedia.org/?curid="+hit.pageid,extract:String(page?.extract||"").slice(0,2200)};}).filter(x=>x.extract.length>100);
+}
 async function research(topic) {
- const prompt="Research this topic with Google Search grounding: "+topic.title+". Write a fact-checked 40-58 second YouTube Short for US/UK/European English viewers, natural warm American documentary narration. Prefer primary sources, museums, universities and government sources. Do not invent facts or dates; flag disputed details. Return ONLY JSON with keys title, description, tags (8-15), hashtags (3), thumbnail_text (2-5 words), narration (100-135 words), sources (at least 2 objects with title/url), scenes (5-7 objects with heading, caption, visual_query for Wikimedia Commons, map_highlight array of real country/region names, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array). Use diagrams to explain concepts that photos cannot explain. If reliable sources unavailable return {error:'insufficient sources'}.";
+ const sourceDocs=await wikipediaResearch(topic);
+ if(sourceDocs.length<2)throw new Error("Not enough usable reference extracts; upload stopped.");
+ const evidence=sourceDocs.map(function(s){return "SOURCE: "+s.title+"\\nURL: "+s.url+"\\nREFERENCE EXTRACT: "+s.extract;}).join("\\n\\n");
+ const prompt="Create an educational history/geography short about: "+topic.title+". Use ONLY the factual evidence in the reference extracts below; do not add unsupported dates, quotes, statistics or causal claims. If sources disagree or evidence is insufficient, say so cautiously or return {error:'insufficient sources'}. These are encyclopedia references, not primary sources; do not describe them as primary sources. The sources array must use only the exact supplied titles and URLs.\\n\\n"+evidence+"\\n\\nWrite a 40-58 second YouTube Short for US/UK/European English viewers, natural warm American documentary narration. Return ONLY JSON with keys title, description, tags (8-15), hashtags (3), thumbnail_text (2-5 words), narration (100-135 words), sources (at least 2 objects with title/url copied exactly from supplied references), scenes (5-7 objects with heading, caption, visual_query for Wikimedia Commons, map_highlight array of real country/region names, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array). Use diagrams to explain concepts that photos cannot explain.";
  const e=await ai(prompt);
- if(e.error||!e.title||!e.narration||!Array.isArray(e.scenes)||e.scenes.length<4||!Array.isArray(e.sources)||e.sources.length<2)throw new Error("Episode failed research quality checks");
- if(e.narration.trim().split(/\s+/).length<85)throw new Error("Narration is too short");
+ if(e.error||!e.title||!e.narration||!Array.isArray(e.scenes)||e.scenes.length<4)throw new Error("Episode failed research quality checks");
+ if(e.narration.trim().split(/\\s+/).length<85)throw new Error("Narration is too short");
+ e.sources=sourceDocs.slice(0,3).map(function(s){return {title:s.title,url:s.url};});
  return e;
 }
 async function commons(q,dest) {
