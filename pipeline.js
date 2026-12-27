@@ -144,7 +144,7 @@ function mapSvg(world, highlights) {
   const hit=selected.some(function(x){return name.toLowerCase()===x||name.toLowerCase().includes(x)||x.includes(name.toLowerCase());});
   return '<path d="'+geoPath(f)+'" fill="'+(hit?"#f4c879":"#476477")+'" stroke="#b9d2d7" stroke-width=".7"/>';
  }).join("");
- return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><rect width="900" height="520" rx="24" fill="#102235"/><g transform="translate(15 15)">'+paths+'</g><text x="25" y="500" fill="#b9d2d7" font-size="14">WORLD GEOGRAPHY · NATURAL EARTH</text></svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><g transform="translate(15 15)">'+paths+'</g><text x="25" y="500" fill="#f4c879" font-size="14" letter-spacing="2">GEOGRAPHIC CONTEXT</text></svg>';
 }
 function diagramSvg(scene) {
  const labels=(scene.diagram_labels||[]).slice(0,4); if(!labels.length||!scene.diagram_type||scene.diagram_type==="none")return null;
@@ -153,7 +153,7 @@ function diagramSvg(scene) {
   if(scene.diagram_type==="cross_section")return '<path d="M'+x+' 390 l75 -170 75 170z" fill="#397a83" stroke="#bde7dc" stroke-width="3"/><text x="'+(x+75)+'" y="430" fill="white" text-anchor="middle" font-size="20">'+esc(label)+'</text>';
   return '<path d="M'+x+' 240 l75 -40 75 40 -75 42z" fill="#f4c879"/><path d="M'+x+' 240 v110 l75 42 V282z" fill="#397a83"/><path d="M'+(x+150)+' 240 v110 l-75 42 V282z" fill="#285568"/><text x="'+(x+75)+'" y="440" fill="white" text-anchor="middle" font-size="20">'+esc(label)+'</text>';
  }).join("");
- return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><rect width="900" height="520" rx="24" fill="#14283a"/><text x="45" y="85" fill="#7dd3c7" font-size="24">'+esc(scene.diagram_type.toUpperCase())+' EXPLAINER</text>'+shapes+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><text x="45" y="85" fill="#f4c879" font-size="24" letter-spacing="2">'+esc(scene.diagram_type.toUpperCase())+' EXPLAINER</text>'+shapes+'</svg>';
 }
 async function makeScene(ep,scene,index,world,asset) {
  const base=path.join(OUT,"base-"+index+".png");
@@ -165,7 +165,8 @@ async function makeScene(ep,scene,index,world,asset) {
  const diagram=diagramSvg(scene); if(diagram)layers.push({input:await sharp(Buffer.from(diagram)).resize(900,390).png().toBuffer(),left:90,top:1370});
  const heading=wrap(String(scene.heading).toUpperCase(),20).slice(0,3).map(function(x,i){return '<text x="78" y="'+(610+i*90)+'" fill="white" font-size="70" font-weight="800">'+esc(x)+'</text>';}).join("");
  const caption=wrap(scene.caption,29).slice(0,4).map(function(x,i){return '<text x="82" y="'+(900+i*52)+'" fill="#edf5f3" font-size="38">'+esc(x)+'</text>';}).join("");
- const overlay=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><rect x="48" y="500" width="984" height="610" rx="30" fill="#081522" opacity=".8"/><text x="78" y="150" fill="#7dd3c7" font-size="25" letter-spacing="5">HISTORY SHORTS STUDIO</text>'+heading+caption+'<rect x="78" y="1780" width="924" height="7" fill="#7dd3c7"/></svg>');
+ const connector='<path d="M52 565 V1060 M52 720 l-12 -18 m12 18 l12 -18" fill="none" stroke="#f4c879" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="565" r="9" fill="#f4c879"/><circle cx="52" cy="820" r="7" fill="#f4c879"/><circle cx="52" cy="1060" r="9" fill="#f4c879"/><path d="M52 1060 l-12 -18 m12 18 l12 -18" fill="none" stroke="#f4c879" stroke-width="5" stroke-linecap="round"/>';
+ const overlay=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><text x="78" y="150" fill="#7dd3c7" font-size="25" letter-spacing="5">HISTORY SHORTS STUDIO</text>'+connector+heading+caption+'<path d="M78 1080 H1002" stroke="#f4c879" stroke-width="3" opacity=".9"/><circle cx="78" cy="1080" r="7" fill="#f4c879"/><circle cx="1002" cy="1080" r="7" fill="#f4c879"/></svg>');
  layers.push({input:overlay,left:0,top:0});
  const dest=path.join(OUT,"scene-"+index+".png"); await sharp(base).composite(layers).png().toFile(dest); return dest;
 }
@@ -183,7 +184,8 @@ async function render(ep,world,assets) {
  for(let i=0;i<imgs.length;i++){
   const seconds=duration*weights[i]/sum;
   args.push("-loop","1","-framerate","30","-t",seconds.toFixed(3),"-i",imgs[i]);
-  filters.push("["+i+":v]scale=1188:2112,zoompan=z='min(zoom+0.0002,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s="+W+"x"+H+":fps=30,setsar=1,format=yuv420p[v"+i+"]");
+  const zoom=i%2===0?"min(zoom+0.0002,1.08)":"if(eq(on,0),1.08,max(1.0,zoom-0.0002))";
+  filters.push("["+i+":v]scale=1188:2112,zoompan=z='"+zoom+"':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s="+W+"x"+H+":fps=30,setsar=1,format=yuv420p[v"+i+"]");
  }
  args.push("-i",voice);
  filters.push(imgs.map(function(_,i){return "[v"+i+"]";}).join("")+"concat=n="+imgs.length+":v=1:a=0[v]");
@@ -193,8 +195,7 @@ async function render(ep,world,assets) {
  filters.push("["+ (imgs.length+1) +":a]volume=0.05[m];["+imgs.length+":a]volume=1[voc];[voc][m]amix=inputs=2:duration=first[a]");
  args.push("-filter_complex",filters.join(";"),"-map","[v]","-map","[a]","-t",duration.toFixed(2),"-c:v","libx264","-preset","medium","-crf","19","-c:a","aac","-b:a","192k","-movflags","+faststart",path.join(OUT,"raw.mp4"));
  await run("ffmpeg",args,{maxBuffer:20*1024*1024});
- const srt=path.join(OUT,"captions.srt"); makeSrt(ep.narration,duration,srt);
- await run("ffmpeg",["-y","-i",path.join(OUT,"raw.mp4"),"-vf","subtitles="+srt+":force_style='FontName=Arial,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Alignment=2,MarginV=240'","-c:v","libx264","-preset","fast","-crf","19","-c:a","copy",path.join(OUT,"short.mp4")],{maxBuffer:20*1024*1024});
+ fs.copyFileSync(path.join(OUT,"raw.mp4"),path.join(OUT,"short.mp4"));
  const thumbText=wrap(ep.thumbnail_text||ep.title,16).slice(0,3).map(function(x,i){return '<text x="65" y="'+(430+i*105)+'" fill="white" font-size="88" font-weight="900">'+esc(x)+'</text>';}).join("");
  const thumbSvg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#102235" opacity=".5"/><rect x="35" y="35" width="1210" height="650" rx="30" fill="none" stroke="#7dd3c7" stroke-width="8"/><text x="65" y="115" fill="#7dd3c7" font-size="28">HISTORY SHORTS</text>'+thumbText+'</svg>');
  await sharp(imgs[0]).resize(1280,720,{fit:"cover"}).composite([{input:await sharp(thumbSvg).png().toBuffer()}]).jpeg({quality:92}).toFile(path.join(OUT,"thumbnail.jpg"));
