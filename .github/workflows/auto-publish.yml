@@ -1,0 +1,70 @@
+name: Automated public Shorts (48-hour gate)
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history-shorts-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Research, create, render and publish next approved topic
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          MUSIC_ATTRIBUTION: ${{ secrets.MUSIC_ATTRIBUTION }}
+        run: node pipeline.js
+
+      - name: Persist 48-hour publishing state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule-state.json
+          if git diff --cached --quiet; then
+            echo "No publish state change (not due or pipeline stopped before upload)."
+          else
+            git commit -m "Record latest scheduled YouTube Short"
+            git push
+          fi
+
+      - name: Save video, thumbnail and episode package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-shorts-production
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 14
