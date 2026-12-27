@@ -1,0 +1,54 @@
+name: Render and upload YouTube Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_only:
+        description: "Render the video but do not upload it"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  create-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Render and optionally upload
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          RENDER_ONLY: ${{ inputs.render_only }}
+        run: node shorts.js
+
+      - name: Save rendered video as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-short
+          path: output/short.mp4
+          if-no-files-found: ignore
+          retention-days: 7
