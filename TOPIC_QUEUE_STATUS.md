@@ -1,13 +1,15 @@
-# Topic queue status
+# Topic queue and automation status
 
-- [x] Add 200 topic ideas across geography, border evolution, map strategy, vanished places, and historical data.
-- [ ] Research and cite primary/reliable sources for each topic.
-- [ ] Write and fact-check a distinct narration for each topic.
-- [ ] Add scene cards, real-map instructions, and visual asset queries.
-- [ ] Verify every Commons asset's license and attribution.
-- [ ] Add a licensed YouTube Audio Library track and required credit.
-- [ ] Render and review a sample with motion, captions, map highlights, and thumbnail.
-- [ ] Configure YouTube OAuth and voice-provider secrets.
-- [ ] Enable scheduled publishing only after the queue contains approved, complete scripts.
+- [x] Add 200 ideas across five formats.
+- [x] Add a scheduled workflow with a 48-hour minimum publishing interval.
+- [x] Generate research-backed narration and SEO metadata with web search.
+- [x] Search Wikimedia Commons and filter for accepted public-domain/Creative Commons license labels.
+- [x] Render Natural Earth world maps with scene-specified region highlights.
+- [x] Render simple 2D/isometric explanatory diagrams, zoom motion, and burned captions.
+- [x] Generate a 1280×720 thumbnail and attempt YouTube thumbnail upload.
+- [x] Upload videos with public visibility and rotate through unused topics.
+- [ ] Add GitHub Actions secrets (OpenAI, ElevenLabs, YouTube OAuth).
+- [ ] Add a licensed YouTube Audio Library track at `assets/music/background.mp3` and its exact credit as `MUSIC_ATTRIBUTION`.
+- [ ] Run the workflow once and inspect the output artifact and YouTube upload.
 
-The existing renderer is a starter text-card renderer. The backlog does not by itself supply research, historical boundary data, animated map layers, 2D/3D illustrations, or per-topic SEO metadata. These need to be implemented and tested before unattended public uploads are safe.
+The topic list is an idea backlog; the pipeline researches and drafts one episode per run. AI research is not guaranteed error-free. Wikimedia search may fail to find enough suitable media and will stop the upload if fewer than two accepted assets are found. Historical border videos need dedicated historical GIS datasets; the current map layer uses modern Natural Earth country boundaries and must not be represented as period-accurate borders.
