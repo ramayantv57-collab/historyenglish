@@ -234,7 +234,12 @@ async function publish(ep,media,credits) {
 async function main() {
  fs.mkdirSync(OUT,{recursive:true});
  const stateFile=path.join(ROOT,"schedule-state.json"),state=fs.existsSync(stateFile)?JSON.parse(fs.readFileSync(stateFile,"utf8")):{last_published_at:null,used_topic_ids:[]};
- if(state.last_published_at&&Date.now()-Date.parse(state.last_published_at)<48*3600000){console.log("Not due: 48-hour minimum interval enforced.");return;}
+ const isManualRun=process.env.GITHUB_EVENT_NAME==="workflow_dispatch";
+ if(!isManualRun&&state.last_published_at&&Date.now()-Date.parse(state.last_published_at)<48*3600000){
+  console.log("Not due: scheduled run respects the 48-hour minimum interval.");
+  return;
+ }
+ if(isManualRun)console.log("Manual run: bypassing the 48-hour schedule gate.");
  const topics=YAML.parse(fs.readFileSync(path.join(ROOT,"topics.yml"),"utf8")).topics;
  const used=new Set(state.used_topic_ids||[]),topic=topics.find(function(t){return !used.has(t.id);});
  if(!topic)throw new Error("All backlog topics used; add more topics.");
