@@ -42,13 +42,13 @@ async function wikipediaResearch(topic) {
 async function research(topic) {
  const sourceDocs=await wikipediaResearch(topic);
  if(sourceDocs.length<2)throw new Error("Not enough usable reference extracts for \""+topic.title+"\"; found "+sourceDocs.length+".");
- const evidence=sourceDocs.map(function(s){return "SOURCE: "+s.title+"\\nURL: "+s.url+"\\nREFERENCE EXTRACT: "+s.extract;}).join("\\n\\n");
+ const evidence=sourceDocs.map(function(s){return "SOURCE: "+s.title+"\nURL: "+s.url+"\nREFERENCE EXTRACT: "+s.extract;}).join("\n\n");
  const schema="Return ONLY valid JSON with keys title, description, tags (8-15 strings), hashtags (3 strings), thumbnail_text (2-5 words), narration (100-135 spoken words), sources (at least 2 objects with exact supplied title/url), scenes (5-7 objects; each has heading, caption, visual_query, map_highlight array, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array).";
- const base="Create an accurate educational history/geography YouTube Short about: "+topic.title+". Use ONLY facts supported by the reference extracts. Do not invent dates, statistics, quotations or causal claims. If evidence is limited, use cautious wording. Write for US/UK/European English viewers in a natural warm American documentary voice. Aim for 45-55 seconds. "+schema+"\\n\\nREFERENCE EXTRACTS:\\n"+evidence;
+ const base="Create an accurate educational history/geography YouTube Short about: "+topic.title+". Use ONLY facts supported by the reference extracts. Do not invent dates, statistics, quotations or causal claims. If evidence is limited, use cautious wording. Write for US/UK/European English viewers in a natural warm American documentary voice. Aim for 45-55 seconds. "+schema+"\n\nREFERENCE EXTRACTS:\n"+evidence;
  let e=null,lastError="";
  for(let attempt=1;attempt<=2;attempt++) {
   try {
-   e=await ai(attempt===1?base:"Repair this episode response. The previous response failed required-field checks. Generate a complete new episode, not an explanation. Ensure title and narration are non-empty, narration is 100-135 words, and there are 5-7 complete scenes. "+schema+"\\n\\nTOPIC: "+topic.title+"\\n\\nEVIDENCE:\\n"+evidence);
+   e=await ai(attempt===1?base:"Repair this episode response. The previous response failed required-field checks. Generate a complete new episode, not an explanation. Ensure title and narration are non-empty, narration is 100-135 words, and there are 5-7 complete scenes. "+schema+"\n\nTOPIC: "+topic.title+"\n\nEVIDENCE:\n"+evidence);
    const valid=e&&!e.error&&typeof e.title==="string"&&e.title.trim().length>0&&typeof e.narration==="string"&&e.narration.trim().length>0&&Array.isArray(e.scenes)&&e.scenes.length>=4;
    if(valid)break;
    lastError=e&&e.error?String(e.error):"missing title/narration or fewer than 4 scenes";
@@ -62,15 +62,15 @@ async function research(topic) {
   }
  }
  if(!e)throw new Error("Episode failed research quality checks after one repair attempt: "+lastError);
- let narrationWords=String(e.narration).trim().split(/\\s+/).filter(Boolean).length;
+ let narrationWords=String(e.narration).trim().split(/\s+/).filter(Boolean).length;
  if(narrationWords<85) {
   console.warn("Gemini returned only "+narrationWords+" narration words; requesting one fact-checked expansion.");
   try {
-   const repairPrompt="Expand ONLY the narration in this episode to 100-125 spoken words. Keep every factual claim within the supplied reference extracts. Do not add facts, dates, statistics, quotes, or unsupported claims. Return ONLY valid JSON with one key: narration.\\n\\nREFERENCE EXTRACTS:\\n"+evidence+"\\n\\nCURRENT EPISODE:\\n"+JSON.stringify(e);
+   const repairPrompt="Expand ONLY the narration in this episode to 100-125 spoken words. Keep every factual claim within the supplied reference extracts. Do not add facts, dates, statistics, quotes, or unsupported claims. Return ONLY valid JSON with one key: narration.\n\nREFERENCE EXTRACTS:\n"+evidence+"\n\nCURRENT EPISODE:\n"+JSON.stringify(e);
    const repaired=await ai(repairPrompt);
-   if(repaired&&typeof repaired.narration==="string"&&repaired.narration.trim().split(/\\s+/).filter(Boolean).length>narrationWords)e.narration=repaired.narration;
+   if(repaired&&typeof repaired.narration==="string"&&repaired.narration.trim().split(/\s+/).filter(Boolean).length>narrationWords)e.narration=repaired.narration;
   } catch(err) { console.warn("Narration expansion failed; keeping original narration: "+err.message); }
-  narrationWords=String(e.narration).trim().split(/\\s+/).filter(Boolean).length;
+  narrationWords=String(e.narration).trim().split(/\s+/).filter(Boolean).length;
  }
  if(narrationWords<85)throw new Error("Narration remains too short ("+narrationWords+" words) after retry; cannot safely publish.");
  e.sources=sourceDocs.slice(0,3).map(function(s){return {title:s.title,url:s.url};});
