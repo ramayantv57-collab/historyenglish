@@ -3,6 +3,7 @@
 ## Topic and research
 - The `topics.yml` file contains 200 ideas, not verified scripts.
 - `pipeline.js` uses the Gemini API with Google Search grounding to create a sourced script, 5-7 scenes, SEO metadata and source links.
+- Default model: `gemini-3.5-flash-lite` (the retired `gemini-2.5-flash` value is automatically replaced).
 - AI can still misread evidence. Review factual claims and source links in workflow artifacts regularly.
 
 ## Narration
