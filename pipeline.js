@@ -80,6 +80,47 @@ async function commons(q,dest) {
  }
  return null;
 }
+async function coverrAsset(q,dest,index) {
+ const key=String(process.env.COVERR_API_KEY||"").trim();
+ if(!key)return null;
+ const queries=[String(q||"").trim(),String(q||"").trim()+" landscape","geography aerial landscape"];
+ for(const query of queries) {
+  if(!query)continue;
+  const params=new URLSearchParams({query,filter:"is_premium:false",urls:"true",page:"0",page_size:"12",sort:"popular"});
+  const response=await fetch("https://api.coverr.co/videos?"+params.toString(),{headers:{"x-api-key":key,"Accept":"application/json","User-Agent":"HistoryShortsStudio/1.0"}});
+  if(!response.ok){console.warn("Coverr search failed ("+response.status+"): "+(await response.text()).slice(0,180));continue;}
+  const payload=await response.json();
+  const hits=Array.isArray(payload.hits)?payload.hits:(Array.isArray(payload.videos)?payload.videos:(Array.isArray(payload.data)?payload.data:[]));
+  for(const video of hits) {
+   if(video.is_premium===true)continue;
+   const videoUrl=video.urls?.mp4_download||video.urls?.mp4;
+   const imageUrl=video.thumbnail||video.poster;
+   if(!videoUrl)continue;
+   const videoPath=path.join(OUT,"coverr-"+index+"-"+String(video.id||"clip").replace(/[^a-z0-9_-]/gi,"")+".mp4");
+   try {
+    const vr=await fetch(videoUrl,{headers:{"User-Agent":"HistoryShortsStudio/1.0"}});
+    if(!vr.ok)continue;
+    const vb=Buffer.from(await vr.arrayBuffer());
+    if(vb.length<30000)continue;
+    fs.writeFileSync(videoPath,vb);
+    const imagePath=dest.replace(/\.[^.]+$/,".jpg");
+    if(imageUrl) {
+     const ir=await fetch(imageUrl,{headers:{"User-Agent":"HistoryShortsStudio/1.0"}});
+     if(ir.ok) {
+      const ib=Buffer.from(await ir.arrayBuffer());
+      if(ib.length>3000) { try { await sharp(ib).jpeg({quality:90}).toFile(imagePath); } catch(_) {} }
+     }
+    }
+    if(!fs.existsSync(imagePath)||fs.statSync(imagePath).size<3000) {
+     await run("ffmpeg",["-y","-ss","1","-i",videoPath,"-frames:v","1","-q:v","2",imagePath],{maxBuffer:5*1024*1024});
+    }
+    return {file:imagePath,video:videoPath,credit:"Coverr stock video: "+String(video.title||video.id||"video")+" ("+String(video.id||"")+")"};
+   } catch(err) { console.warn("Coverr asset download failed: "+err.message); }
+  }
+ }
+ return null;
+}
+
 function getWorld() {
  const f=require.resolve("world-atlas/countries-110m.json");
  const topo=JSON.parse(fs.readFileSync(f,"utf8"));
@@ -155,7 +196,9 @@ async function publish(ep,media,credits) {
  const sources=(ep.sources||[]).map(function(s){return "- "+s.title+": "+s.url;}).join("\n");
  const assetCredits=credits.map(function(x){return "- "+x.credit;}).join("\n");
  const musicAttribution=String(process.env.MUSIC_ATTRIBUTION||"").trim();
+ const coverrUsed=credits.some(function(x){return String(x.credit||"").startsWith("Coverr stock video:");});
  const descParts=[ep.description,"SOURCES",sources,"VISUAL CREDITS",assetCredits];
+ if(coverrUsed)descParts.push("STOCK FOOTAGE","Videos by Coverr: https://coverr.co/?utm_source=history_shorts_studio&utm_medium=referral&utm_campaign=api");
  if(musicAttribution)descParts.push("MUSIC",musicAttribution);
  descParts.push("#Shorts "+(ep.hashtags||[]).join(" "));
  const desc=descParts.join("\n\n");
@@ -174,10 +217,13 @@ async function main() {
  console.log("Researching next topic: "+topic.title);
  const episode=await research(topic),world=getWorld(),assets=[],credits=[];
  for(let i=0;i<episode.scenes.length;i++){
-  const dest=path.join(OUT,"commons-"+(i+1)+".jpg"),asset=await commons(episode.scenes[i].visual_query||topic.title,dest);
-  assets.push(asset); if(asset)credits.push(asset); await new Promise(function(resolve){setTimeout(resolve,300);});
+  const query=episode.scenes[i].visual_query||topic.title;
+  const coverr=await coverrAsset(query,path.join(OUT,"coverr-"+(i+1)+".jpg"),i+1);
+  const asset=coverr||await commons(query,path.join(OUT,"commons-"+(i+1)+".jpg"));
+  assets.push(asset); if(asset)credits.push(asset);
+  await new Promise(function(resolve){setTimeout(resolve,350);});
  }
- if(credits.length<2)throw new Error("Fewer than two reusable license-filtered Commons images found; upload stopped.");
+ if(credits.length<2)throw new Error("Fewer than two usable Coverr/Wikimedia visuals found; upload stopped.");
  const media=await render(episode,world,assets),uploaded=await publish(episode,media,credits);
  state.last_published_at=new Date().toISOString();state.last_video_id=uploaded.id;state.last_topic_id=topic.id;
  state.used_topic_ids=(state.used_topic_ids||[]).concat([topic.id]);
