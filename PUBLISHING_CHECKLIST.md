@@ -1,29 +1,27 @@
-# Publishing and rights checklist
+# Automated publishing checklist
 
-## 200-topic queue
+## Topic and research
+- The `topics.yml` file contains 200 ideas, not verified scripts.
+- `pipeline.js` uses OpenAI Responses web search to create a script, 5-7 scenes, SEO metadata and a source list for the next unused topic.
+- AI can still misread evidence. Review source links and factual claims in each workflow artifact regularly.
 
-The 200 entries in `topics.yml` are an editorial backlog, not completed scripts. Each entry needs research, a sourced narration, scene-by-scene visual direction, and a fact-check before it is eligible for publication. Do not turn a topic title into invented historical claims.
-
-## Wikimedia Commons
-
-For each visual, search Commons for the relevant map, photograph, or video. Download the original or a suitable high-resolution derivative and preserve the file page URL, creator, license, and required attribution. Commons files can have different licenses; check each file individually. Public-domain, CC BY, and CC BY-SA files have different requirements. Add attribution to the video description where required.
-
-Useful API documentation: https://commons.wikimedia.org/wiki/Commons:API
-
-## Real maps and historical borders
-
-Use real geospatial data, not a decorative globe that merely resembles a map. Record the dataset name, version, source URL, date range, and license for each map. Modern country outlines do not represent historical borders. Historical boundary animations need period-specific datasets and careful date validation.
-
-Potential sources include Natural Earth for modern generalized geography and specialist historical GIS projects for period boundaries. Verify licenses and coverage before use.
+## Visual assets and maps
+- The pipeline searches Wikimedia Commons, downloads large image derivatives, and accepts files whose metadata indicates CC BY, CC BY-SA, CC0 or public domain.
+- It writes asset attribution into the YouTube description and stops if fewer than two accepted images are found.
+- A Natural Earth map is rendered with scene-requested region highlights. This is modern geography; historical borders need a separate period-specific GIS dataset.
+- Simple SVG isometric and cross-section diagrams, zoom motion, and captions are rendered into each vertical video.
 
 ## Music
+- Add `assets/music/background.mp3` from YouTube Studio Audio Library after checking that specific track's terms.
+- Set the exact credit line in the `MUSIC_ATTRIBUTION` GitHub Actions secret.
+- The pipeline refuses to publish if either is missing.
 
-Use a track downloaded from YouTube Studio Audio Library or another source whose license explicitly permits YouTube use. Check attribution requirements for the exact track. See `assets/music/README.md`.
+## SEO and upload
+- The generated package includes a concise title, description, tags, hashtags, source links, asset credits and a 1280×720 thumbnail.
+- Videos upload with public visibility. The workflow runs daily but the script enforces a minimum 48-hour gap between successful uploads.
+- The thumbnail upload is attempted through the YouTube Data API; channel eligibility can affect it.
 
-## SEO package for every upload
+## Required GitHub Actions secrets
+`OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, and `MUSIC_ATTRIBUTION`.
 
-Prepare a unique title (accurate, compelling, under YouTube's title limit), first-two-lines description hook, concise source/attribution credits, relevant tags, a small set of relevant hashtags, and a 1280×720 thumbnail. Do not keyword-stuff or promise facts the video does not establish.
-
-## Automation safety
-
-Keep uploads private during initial tests. Review the rendered video, factual claims, source credits, music license, thumbnail, and metadata before enabling public publishing. GitHub Actions scheduled jobs can be delayed and a cron expression such as every other calendar date is not a guaranteed exact 48-hour interval.
+Public automation means videos can go live without manual approval. Verify credentials, music rights, and a test run before relying on it. YouTube API quota, copyright review, and scheduled-workflow delays still apply.
