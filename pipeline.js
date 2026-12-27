@@ -118,7 +118,7 @@ async function publish(ep,media,credits) {
  const yt=google.youtube({version:"v3",auth});
  const sources=(ep.sources||[]).map(function(s){return "- "+s.title+": "+s.url;}).join("\n");
  const assetCredits=credits.map(function(x){return "- "+x.credit;}).join("\n");
- const desc=[ep.description,"SOURCES",sources,"VISUAL CREDITS",assetCredits,"MUSIC",process.env.MUSIC_ATTRIBUTION||"YouTube Audio Library track; see channel music records.","#Shorts "+(ep.hashtags||[]).join(" ")].join("\n\n");
+ const desc=[ep.description,"SOURCES",sources,"VISUAL CREDITS",assetCredits,"MUSIC",env("MUSIC_ATTRIBUTION"),"#Shorts "+(ep.hashtags||[]).join(" ")].join("\n\n");
  const res=await yt.videos.insert({part:["snippet","status"],requestBody:{snippet:{title:ep.title.slice(0,100),description:desc,tags:(ep.tags||[]).slice(0,20),categoryId:"27"},status:{privacyStatus:"public",selfDeclaredMadeForKids:false}},media:{body:fs.createReadStream(media.video)}});
  try { await yt.thumbnails.set({videoId:res.data.id,media:{body:fs.createReadStream(path.join(OUT,"thumbnail.jpg"))}}); }
  catch(e) { console.warn("Video uploaded but thumbnail API failed: "+e.message); }
