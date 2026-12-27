@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Check JavaScript syntax
+        run: node --check pipeline.js
+
       - name: Research, create, render and publish next approved topic
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
