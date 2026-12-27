@@ -52,3 +52,12 @@ npm run publish
 - A successful API upload does not guarantee that YouTube will classify a video as a Short. Keep it vertical and within YouTube's current Shorts length requirements.
 - Only use narration voices, maps, footage, music, and sound effects that you have permission to use.
 - Review factual accuracy, title, captions, and the final video before switching visibility to public.
+
+## Expanded editorial backlog
+
+- `topics.yml` contains 200 topic ideas across five formats: true-scale geography, border evolution, map battles/strategy, vanished places, and historical data.
+- `PUBLISHING_CHECKLIST.md` explains source verification, Commons licensing, real-map data, music rights, and SEO requirements.
+- `TOPIC_QUEUE_STATUS.md` tracks what remains before unattended publishing is enabled.
+- `assets/music/README.md` explains how to add a track from YouTube Studio Audio Library and preserve attribution.
+
+**Important:** the 200 topics are ideas, not researched scripts. The current `shorts.js` still renders the single `shorts.yml` example and its text-led visual template. It does not yet rotate through the 200 topics or create historical map animations. A scheduled public uploader should not be enabled until the topic queue has complete, fact-checked scripts and the media pipeline has been tested; otherwise it could repeatedly publish the same example or invent unsupported details.
