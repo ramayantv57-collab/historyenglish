@@ -51,18 +51,32 @@ async function research(topic) {
  return e;
 }
 async function commons(q,dest) {
- const p=new URLSearchParams({action:"query",generator:"search",gsrsearch:q,gsrnamespace:"6",gsrlimit:"12",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1920",format:"json"});
- const r=await fetch("https://commons.wikimedia.org/w/api.php?"+p,{headers:{"User-Agent":"HistoryShortsStudio/1.0"}});
- if(!r.ok)return null; const data=await r.json();
- for(const page of Object.values(data.query?.pages||{})) {
-  const info=page.imageinfo&&page.imageinfo[0]; if(!info)continue;
-  const meta=info.extmetadata||{}, license=String(meta.LicenseShortName?.value||"").replace(/<[^>]*>/g,"").trim();
-  if(!/^(CC BY|CC BY-SA|CC0|Public domain|PD)/i.test(license))continue;
-  const url=info.thumburl||info.url; if(!url||!/\.(jpg|jpeg|png|webp)$/i.test(new URL(url).pathname))continue;
-  const file=await fetch(url,{headers:{"User-Agent":"HistoryShortsStudio/1.0"}}); if(!file.ok)continue;
-  const bytes=Buffer.from(await file.arrayBuffer()); if(bytes.length<10000)continue; fs.writeFileSync(dest,bytes);
-  const artist=String(meta.Artist?.value||"creator not stated").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
-  return {file:dest,credit:page.title+"; "+artist+"; "+license+"; "+info.descriptionurl};
+ const queries=[String(q||"").trim(),String(q||"").trim()+" map",String(q||"").trim()+" geography", "Texas Europe geography map"];
+ const tried=new Set();
+ for(const query of queries) {
+  if(!query||tried.has(query))continue; tried.add(query);
+  const p=new URLSearchParams({action:"query",generator:"search",gsrsearch:query,gsrnamespace:"6",gsrlimit:"30",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1920",format:"json"});
+  const r=await fetch("https://commons.wikimedia.org/w/api.php?"+p,{headers:{"User-Agent":"HistoryShortsStudio/1.0 (educational video; Wikimedia Commons media attribution)"}});
+  if(!r.ok){console.warn("Commons search failed ("+r.status+") for: "+query);continue;}
+  const data=await r.json();
+  for(const page of Object.values(data.query?.pages||{})) {
+   const info=page.imageinfo&&page.imageinfo[0]; if(!info)continue;
+   const meta=info.extmetadata||{},license=String(meta.LicenseShortName?.value||meta.UsageTerms?.value||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").trim();
+   const lic=license.toLowerCase();
+   const prohibited=/\b(nc|nd|non.?commercial|no.?derivatives)\b/.test(lic);
+   const allowed=!prohibited&&(lic.startsWith("cc0")||lic.startsWith("public domain")||lic==="pd"||lic.startsWith("cc by")||lic.startsWith("cc by-sa"));
+   if(!allowed)continue;
+   const url=info.thumburl||info.url; if(!url)continue;
+   let ext=""; try{ext=path.extname(new URL(url).pathname).toLowerCase();}catch(_){continue;}
+   if(![".jpg",".jpeg",".png",".webp",".svg",".tif",".tiff"].includes(ext))continue;
+   const file=await fetch(url,{headers:{"User-Agent":"HistoryShortsStudio/1.0 (educational video; Wikimedia Commons media attribution)"}});
+   if(!file.ok)continue;
+   const bytes=Buffer.from(await file.arrayBuffer()); if(bytes.length<5000)continue;
+   try{await sharp(bytes,{limitInputPixels:40000000}).metadata();}catch(_){continue;}
+   fs.writeFileSync(dest,bytes);
+   const artist=String(meta.Artist?.value||"creator not stated").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+   return {file:dest,credit:page.title+"; "+artist+"; "+license+"; "+info.descriptionurl};
+  }
  }
  return null;
 }
