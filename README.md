@@ -1,63 +1,68 @@
 # History Shorts Studio
 
-A small, data-driven starter for creating vertical geography and history explainers and uploading them to YouTube.
+Automated research-assisted YouTube Shorts for geography and history. The scheduled pipeline selects the next unused topic, researches it with web search, writes a short script and SEO package, finds reusable Wikimedia Commons visuals, renders animated vertical scenes with maps/diagrams/captions, creates a thumbnail, and uploads publicly.
 
-## What it does
+## Current pipeline
 
-- `index.html`, `styles.css`, and `app.js`: browser-based editor for story details and scene cards. Export a `shorts.yml` configuration.
-- `shorts.js`: creates narration using ElevenLabs, renders 1080×1920 scene cards with FFmpeg, and uploads the MP4 using the YouTube Data API.
-- `.github/workflows/shorts.yml`: manually triggered GitHub Actions workflow. It can render only (default) or render and upload.
+- `topics.yml`: 200 topic ideas across five formats.
+- `pipeline.js`: scheduled content research, Commons media search and license filtering, Natural Earth world-map rendering, simple 2D/isometric diagram cards, motion/zoom video rendering, voiceover, captions, thumbnail, SEO metadata, and YouTube upload.
+- `.github/workflows/auto-publish.yml`: runs daily at 14:00 UTC. The script enforces at least 48 hours between successful uploads, so the intended cadence is one public Short every two days. GitHub cron can be delayed; this is a minimum interval, not an exact-to-the-minute scheduler.
+- `schedule-state.json`: remembers the last successful public upload and which topics have already been used.
+- `index.html`, `styles.css`, `app.js`: browser-based story editor and YAML exporter.
+- `shorts.js`: earlier manual renderer retained for compatibility.
 
-The first version is a text-led visual template. It does not yet generate researched map animations, discover new topics, or automatically verify historical claims. Those are sensible next modules; keep the source research and fact-checking step before publication.
+## Required GitHub secrets
 
-## Set up GitHub Actions secrets
+Add these in **Settings → Secrets and variables → Actions → New repository secret**:
 
-In the repository, open **Settings → Secrets and variables → Actions → New repository secret** and add:
-
-- `ELEVENLABS_API_KEY`: your ElevenLabs API key.
-- `ELEVENLABS_VOICE_ID`: the ID of a voice you are authorized to use. If you choose “Brian Multilingual” in your ElevenLabs account, use that voice's ID here.
-- `YOUTUBE_CLIENT_ID`: OAuth 2.0 client ID from a Google Cloud project with YouTube Data API v3 enabled.
+- `OPENAI_API_KEY`: OpenAI API key used with Responses API web search to research the next topic and draft the episode.
+- `ELEVENLABS_API_KEY`: ElevenLabs API key.
+- `ELEVENLABS_VOICE_ID`: choose a natural American-English documentary voice other than Brian Multilingual in your ElevenLabs account and paste its voice ID here. The code uses ElevenLabs multilingual TTS.
+- `YOUTUBE_CLIENT_ID`: Google OAuth 2.0 client ID with YouTube Data API v3 enabled.
 - `YOUTUBE_CLIENT_SECRET`: matching OAuth client secret.
-- `YOUTUBE_REFRESH_TOKEN`: OAuth refresh token for the YouTube channel that should receive the upload.
+- `YOUTUBE_REFRESH_TOKEN`: refresh token for the channel that will publish.
+- `MUSIC_ATTRIBUTION`: exact attribution text for the chosen Audio Library track (artist/title/license credit as required).
 
-Do not put API keys, OAuth tokens, or client secrets in `shorts.yml`, browser JavaScript, or source control.
+Optional repository variable:
+- `OPENAI_MODEL`: model name available to your API project; defaults to `gpt-4.1`.
 
-## First run
+Never put credentials in source files or `shorts.yml`.
 
-1. Edit `shorts.yml` and fact-check every statement. Replace the example story with your own researched script and scene captions.
-2. Confirm the voice ID and all GitHub secrets.
-3. In GitHub, open **Actions → Render and upload YouTube Short → Run workflow**.
-4. Leave **render_only** enabled for the first run. Download the `youtube-short` artifact and review the result.
-5. When you are satisfied, run again with `render_only` disabled. The upload visibility is controlled by `video.privacy_status`; it defaults to `private`.
+## Required music setup
+
+The scheduled pipeline intentionally refuses to publish if `assets/music/background.mp3` is missing. While signed into the channel, download a suitable track from **YouTube Studio → Audio Library**, check that track's specific attribution requirements, and place it at `assets/music/background.mp3` in a private repository or otherwise provide it to the workflow. Set `MUSIC_ATTRIBUTION` to the required credit. The pipeline does not scrape or bypass the Audio Library.
+
+## How scheduling works
+
+The workflow checks once daily at 14:00 UTC. `pipeline.js` compares the current time with `schedule-state.json` and exits unless at least 48 hours have passed since the last successful upload. On a due run it chooses the next unused idea, creates the episode, and uploads with `privacyStatus: public`. After a successful upload, the workflow commits the updated state to the repository.
+
+To test manually, open **Actions → Automated public Shorts (48-hour gate) → Run workflow**. A manual run still observes the 48-hour guard.
+
+## Media, maps and motion
+
+- Wikimedia Commons API search downloads image derivatives up to 1920px where available. The pipeline accepts only file metadata identifying CC BY, CC BY-SA, CC0 or public-domain material and adds asset credits to the description.
+- Country outlines are rendered from the `world-atlas` Natural Earth dataset and highlighted when the generated scene supplies matching region names. This is a modern world map, not a historical-boundary dataset.
+- Scene images receive a slow zoom/pan effect. Generated SVG diagrams provide simple isometric/2D explanatory visuals; they are not bespoke 3D models.
+- Voiceover is generated with the configured alternative ElevenLabs voice. Captions are timed across the narration and burned into the video.
+- Each episode gets a phone-readable thumbnail (1280×720), title, description, tags, hashtags, source links and asset credits. The pipeline attempts to set the thumbnail through the YouTube API.
+
+## Important limitations and safety
+
+- The 200 topics are ideas, not pre-verified scripts. Each scheduled run uses web search to draft a researched episode, but AI can still misunderstand sources or produce errors. Public automatic publishing therefore carries factual and reputational risk. Check workflow artifacts and analytics regularly.
+- Commons licensing is file-specific. The code filters known permissive/public-domain labels, but you should still inspect attribution and license conditions.
+- Natural Earth provides modern generalized geography. Historical borders, battle routes and territorial changes need period-specific geospatial datasets; the pipeline must not present modern borders as historical ones.
+- A Commons image search can return unsuitable or irrelevant media. The job requires at least two accepted assets and stops if it cannot find them.
+- The thumbnail API may require the channel to be eligible for custom thumbnails.
+- GitHub scheduled workflows may start late. The 48-hour guard prevents more frequent uploads but cannot guarantee an exact upload minute.
+- YouTube API quota, OAuth verification, channel eligibility, copyright checks and platform policies still apply.
 
 ## Run locally
 
-Requirements: Node.js 20+, FFmpeg, and the secrets above.
+Requires Node.js 22+, FFmpeg, a licensed background music file, and the secrets above.
 
 ```bash
 npm install
-npm run render
+node pipeline.js
 ```
 
-To upload locally after reviewing the rendered file:
-
-```bash
-npm run publish
-```
-
-## Important notes
-
-- The renderer uses a clean, text-led scene-card template; it is not a GIS engine. Real-geometry map overlays, historical boundary datasets, source citations, and data-race templates are planned extensions.
-- YouTube may apply API quota limits and channel eligibility rules. Uploads can fail until the Google OAuth consent and YouTube Data API configuration are complete.
-- A successful API upload does not guarantee that YouTube will classify a video as a Short. Keep it vertical and within YouTube's current Shorts length requirements.
-- Only use narration voices, maps, footage, music, and sound effects that you have permission to use.
-- Review factual accuracy, title, captions, and the final video before switching visibility to public.
-
-## Expanded editorial backlog
-
-- `topics.yml` contains 200 topic ideas across five formats: true-scale geography, border evolution, map battles/strategy, vanished places, and historical data.
-- `PUBLISHING_CHECKLIST.md` explains source verification, Commons licensing, real-map data, music rights, and SEO requirements.
-- `TOPIC_QUEUE_STATUS.md` tracks what remains before unattended publishing is enabled.
-- `assets/music/README.md` explains how to add a track from YouTube Studio Audio Library and preserve attribution.
-
-**Important:** the 200 topics are ideas, not researched scripts. The current `shorts.js` still renders the single `shorts.yml` example and its text-led visual template. It does not yet rotate through the 200 topics or create historical map animations. A scheduled public uploader should not be enabled until the topic queue has complete, fact-checked scripts and the media pipeline has been tested; otherwise it could repeatedly publish the same example or invent unsupported details.
+The public workflow is enabled by `.github/workflows/auto-publish.yml`. Do not enable it until all secrets and the licensed music asset are in place.
