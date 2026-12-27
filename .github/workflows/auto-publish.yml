@@ -47,6 +47,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           MUSIC_ATTRIBUTION: ${{ secrets.MUSIC_ATTRIBUTION }}
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}
         run: node pipeline.js
 
       - name: Persist 48-hour publishing state
