@@ -1,0 +1,16 @@
+{
+  "name": "history-shorts-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data-driven YouTube Shorts renderer and uploader for geography and history explainers.",
+  "main": "shorts.js",
+  "scripts": {
+    "render": "RENDER_ONLY=true node shorts.js",
+    "publish": "node shorts.js"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0",
+    "sharp": "^0.33.5",
+    "yaml": "^2.6.1"
+  }
+}
