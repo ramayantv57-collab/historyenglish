@@ -41,10 +41,10 @@
         <div class="two-col">
           <label>Voice provider<select id="voice-provider"><option value="elevenlabs">ElevenLabs</option></select></label>
           <label>Voice ID<input id="voice-id" placeholder="Set ELEVENLABS_VOICE_ID in GitHub Secrets"></label>
-          <label>Video visibility<select id="privacy"><option value="private">Private (recommended for testing)</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></label>
+          <label>Video visibility<select id="privacy"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public" selected>Public (scheduled publishing)</option></select></label>
           <label>Target length<select id="length"><option value="45">About 45 seconds</option><option value="30">About 30 seconds</option><option value="60">About 60 seconds</option></select></label>
         </div>
-        <p class="note">The selected voice ID must belong to a voice you are authorized to use. “Brian Multilingual” can be selected in your voice provider account if available to you; enter its voice ID above.</p>
+        <p class="note">The selected voice ID must belong to a voice you are authorized to use. “Choose a natural American-English documentary voice in your voice provider account and enter its voice ID above.</p>
       </section>
 
       <div class="actions">
@@ -58,7 +58,7 @@
       <p class="eyebrow">STORY PREVIEW</p><h3 id="preview-title"></h3><div id="preview-scenes"></div>
     </section>
 
-    <footer>Research every claim and check image, map, music, and voice rights before publishing. The first upload should remain private until reviewed.</footer>
+    <footer>Scheduled publishing is public. Review generated research, map data, asset licenses, music attribution, and the rendered video; AI research can still contain errors.</footer>
   </main>
   <script src="app.js"></script>
 </body>
