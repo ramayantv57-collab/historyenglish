@@ -1,16 +1,20 @@
 {
   "name": "history-shorts-studio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Data-driven YouTube Shorts renderer and uploader for geography and history explainers.",
-  "main": "shorts.js",
+  "description": "Research-assisted, Wikimedia-sourced, animated geography and history Shorts pipeline.",
+  "main": "pipeline.js",
   "scripts": {
     "render": "RENDER_ONLY=true node shorts.js",
-    "publish": "node shorts.js"
+    "publish": "node shorts.js",
+    "publish-next": "node pipeline.js"
   },
   "dependencies": {
+    "d3-geo": "^1.12.1",
     "googleapis": "^144.0.0",
     "sharp": "^0.33.5",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
     "yaml": "^2.6.1"
   }
 }
