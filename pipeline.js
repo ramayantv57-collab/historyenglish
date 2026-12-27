@@ -17,7 +17,7 @@ function wrap(s, max) { const out=[]; let line=""; String(s).split(/\s+/).forEac
 async function ai(prompt) {
  const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
  const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(env('GEMINI_API_KEY'));
- const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.35,responseMimeType:'application/json'}})});
+ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.35}})});
  if(!r.ok) throw new Error('Gemini API error '+r.status+': '+(await r.text()).slice(0,500));
  const d=await r.json();
  const t=(d.candidates||[]).flatMap(x=>x.content?.parts||[]).map(x=>x.text||'').join('\n');
