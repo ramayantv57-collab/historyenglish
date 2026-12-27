@@ -137,7 +137,20 @@ function getWorld() {
  return topojson.feature(topo,topo.objects.countries);
 }
 function mapSvg(world, highlights) {
- const selected=(highlights||[]).map(function(x){return String(x).toLowerCase();});
+ const selected=(highlights||[]).map(function(x){return String(x).trim().toLowerCase();}).filter(Boolean);
+ const stateFips={"alabama":"01","alaska":"02","arizona":"04","arkansas":"05","california":"06","colorado":"08","connecticut":"09","delaware":"10","district of columbia":"11","florida":"12","georgia":"13","hawaii":"15","idaho":"16","illinois":"17","indiana":"18","iowa":"19","kansas":"20","kentucky":"21","louisiana":"22","maine":"23","maryland":"24","massachusetts":"25","michigan":"26","minnesota":"27","mississippi":"28","missouri":"29","montana":"30","nebraska":"31","nevada":"32","new hampshire":"33","new jersey":"34","new mexico":"35","new york":"36","north carolina":"37","north dakota":"38","ohio":"39","oklahoma":"40","oregon":"41","pennsylvania":"42","rhode island":"44","south carolina":"45","south dakota":"46","tennessee":"47","texas":"48","utah":"49","vermont":"50","virginia":"51","washington":"53","west virginia":"54","wisconsin":"55","wyoming":"56"};
+ const selectedStates=selected.map(function(x){return stateFips[x]||null;}).filter(Boolean);
+ if(selectedStates.length) {
+  const atlas=JSON.parse(fs.readFileSync(require.resolve("us-atlas/states-10m.json"),"utf8"));
+  const states=topojson.feature(atlas,atlas.objects.states);
+  const projection=d3.geoAlbersUsa().fitSize([870,470],states),geoPath=d3.geoPath(projection);
+  const paths=states.features.map(function(f){
+   const id=String(f.id||"").padStart(2,"0"),hit=selectedStates.includes(id);
+   return '<path d="'+geoPath(f)+'" fill="'+(hit?"#f4c879":"#476477")+'" stroke="#d5e0e2" stroke-width="1.6"/>';
+  }).join("");
+  const stateLabel=selected.filter(function(x){return !!stateFips[x];}).map(function(x){return x.toUpperCase();}).join(" · ");
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><g transform="translate(15 15)">'+paths+'</g><text x="25" y="500" fill="#f4c879" font-size="17" font-weight="700" letter-spacing="2">'+esc(stateLabel)+' · STATE MAP</text></svg>';
+ }
  const projection=d3.geoNaturalEarth1().fitSize([870,470],world), geoPath=d3.geoPath(projection);
  const paths=world.features.map(function(f){
   const name=String(f.properties?.name||"");
