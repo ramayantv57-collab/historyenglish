@@ -1,1 +1,148 @@
-ù¾¸
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFile } = require("node:child_process");
+const { promisify } = require("node:util");
+const YAML = require("yaml");
+const sharp = require("sharp");
+const topojson = require("topojson-client");
+const d3 = require("d3-geo");
+const { google } = require("googleapis");
+const run = promisify(execFile);
+const ROOT = process.cwd();
+const OUT = path.join(ROOT, "output");
+const W = 1080, H = 1920;
+function env(n) { if (!process.env[n]) throw new Error("Missing GitHub secret: " + n); return process.env[n]; }
+function esc(s) { return String(s || "").replace(/[&<>"]/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function wrap(s, max) { const out=[]; let line=""; String(s).split(/\s+/).forEach(function(w){ if ((line+" "+w).trim().length>max && line) {out.push(line);line=w;} else line=(line+" "+w).trim(); }); if(line)out.push(line); return out; }
+async function ai(prompt) {
+ const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:"Bearer "+env("OPENAI_API_KEY"),"Content-Type":"application/json"},body:JSON.stringify({model:process.env.OPENAI_MODEL||"gpt-4.1",tools:[{type:"web_search"}],input:prompt})});
+ if(!r.ok) throw new Error("OpenAI API error "+r.status+": "+(await r.text()).slice(0,400));
+ const d=await r.json(); const t=(d.output||[]).flatMap(function(x){return x.content||[];}).filter(function(x){return x.type==="output_text";}).map(function(x){return x.text;}).join("\n")||d.output_text||"";
+ const m=t.match(/\{[\s\S]*\}/); if(!m)throw new Error("Research response was not JSON"); return JSON.parse(m[0]);
+}
+async function research(topic) {
+ const prompt="Research this topic with web search: "+topic.title+". Write a fact-checked 40-58 second YouTube Short for US/UK/European English viewers, natural warm American documentary narration. Prefer primary sources, museums, universities and government sources. Do not invent facts or dates; flag disputed details. Return ONLY JSON with keys title, description, tags (8-15), hashtags (3), thumbnail_text (2-5 words), narration (100-135 words), sources (at least 2 objects with title/url), scenes (5-7 objects with heading, caption, visual_query for Wikimedia Commons, map_highlight array of real country/region names, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array). Use diagrams to explain concepts that photos cannot explain. If reliable sources unavailable return {error:'insufficient sources'}.";
+ const e=await ai(prompt);
+ if(e.error||!e.title||!e.narration||!Array.isArray(e.scenes)||e.scenes.length<4||!Array.isArray(e.sources)||e.sources.length<2)throw new Error("Episode failed research quality checks");
+ if(e.narration.trim().split(/\s+/).length<85)throw new Error("Narration is too short");
+ return e;
+}
+async function commons(q,dest) {
+ const p=new URLSearchParams({action:"query",generator:"search",gsrsearch:q,gsrnamespace:"6",gsrlimit:"12",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1920",format:"json"});
+ const r=await fetch("https://commons.wikimedia.org/w/api.php?"+p,{headers:{"User-Agent":"HistoryShortsStudio/1.0"}});
+ if(!r.ok)return null; const data=await r.json();
+ for(const page of Object.values(data.query?.pages||{})) {
+  const info=page.imageinfo&&page.imageinfo[0]; if(!info)continue;
+  const meta=info.extmetadata||{}, license=String(meta.LicenseShortName?.value||"").replace(/<[^>]*>/g,"").trim();
+  if(!/^(CC BY|CC BY-SA|CC0|Public domain|PD)/i.test(license))continue;
+  const url=info.thumburl||info.url; if(!url||!/\.(jpg|jpeg|png|webp)$/i.test(new URL(url).pathname))continue;
+  const file=await fetch(url,{headers:{"User-Agent":"HistoryShortsStudio/1.0"}}); if(!file.ok)continue;
+  const bytes=Buffer.from(await file.arrayBuffer()); if(bytes.length<10000)continue; fs.writeFileSync(dest,bytes);
+  const artist=String(meta.Artist?.value||"creator not stated").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
+  return {file:dest,credit:page.title+"; "+artist+"; "+license+"; "+info.descriptionurl};
+ }
+ return null;
+}
+function getWorld() {
+ const f=require.resolve("world-atlas/countries-110m.json");
+ const topo=JSON.parse(fs.readFileSync(f,"utf8"));
+ return topojson.feature(topo,topo.objects.countries);
+}
+function mapSvg(world, highlights) {
+ const selected=(highlights||[]).map(function(x){return String(x).toLowerCase();});
+ const projection=d3.geoNaturalEarth1().fitSize([870,470],world), geoPath=d3.geoPath(projection);
+ const paths=world.features.map(function(f){
+  const name=String(f.properties?.name||"");
+  const hit=selected.some(function(x){return name.toLowerCase()===x||name.toLowerCase().includes(x)||x.includes(name.toLowerCase());});
+  return '<path d="'+geoPath(f)+'" fill="'+(hit?"#f4c879":"#476477")+'" stroke="#b9d2d7" stroke-width=".7"/>';
+ }).join("");
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><rect width="900" height="520" rx="24" fill="#102235"/><g transform="translate(15 15)">'+paths+'</g><text x="25" y="500" fill="#b9d2d7" font-size="14">WORLD GEOGRAPHY · NATURAL EARTH</text></svg>';
+}
+function diagramSvg(scene) {
+ const labels=(scene.diagram_labels||[]).slice(0,4); if(!labels.length||!scene.diagram_type||scene.diagram_type==="none")return null;
+ const shapes=labels.map(function(label,i){
+  const x=35+i*215;
+  if(scene.diagram_type==="cross_section")return '<path d="M'+x+' 390 l75 -170 75 170z" fill="#397a83" stroke="#bde7dc" stroke-width="3"/><text x="'+(x+75)+'" y="430" fill="white" text-anchor="middle" font-size="20">'+esc(label)+'</text>';
+  return '<path d="M'+x+' 240 l75 -40 75 40 -75 42z" fill="#f4c879"/><path d="M'+x+' 240 v110 l75 42 V282z" fill="#397a83"/><path d="M'+(x+150)+' 240 v110 l-75 42 V282z" fill="#285568"/><text x="'+(x+75)+'" y="440" fill="white" text-anchor="middle" font-size="20">'+esc(label)+'</text>';
+ }).join("");
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520"><rect width="900" height="520" rx="24" fill="#14283a"/><text x="45" y="85" fill="#7dd3c7" font-size="24">'+esc(scene.diagram_type.toUpperCase())+' EXPLAINER</text>'+shapes+'</svg>';
+}
+async function makeScene(ep,scene,index,world,asset) {
+ const base=path.join(OUT,"base-"+index+".png");
+ if(asset)await sharp(asset.file).resize(W,H,{fit:"cover"}).modulate({brightness:.68}).toFile(base);
+ else await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><rect width="100%" height="100%" fill="#14283a"/></svg>')).png().toFile(base);
+ const layers=[];
+ const map=await sharp(Buffer.from(mapSvg(world,scene.map_highlight))).resize(900,390).png().toBuffer();
+ layers.push({input:map,left:90,top:1120});
+ const diagram=diagramSvg(scene); if(diagram)layers.push({input:await sharp(Buffer.from(diagram)).resize(900,390).png().toBuffer(),left:90,top:1370});
+ const heading=wrap(String(scene.heading).toUpperCase(),20).slice(0,3).map(function(x,i){return '<text x="78" y="'+(610+i*90)+'" fill="white" font-size="70" font-weight="800">'+esc(x)+'</text>';}).join("");
+ const caption=wrap(scene.caption,29).slice(0,4).map(function(x,i){return '<text x="82" y="'+(900+i*52)+'" fill="#edf5f3" font-size="38">'+esc(x)+'</text>';}).join("");
+ const overlay=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><rect x="48" y="500" width="984" height="610" rx="30" fill="#081522" opacity=".8"/><text x="78" y="150" fill="#7dd3c7" font-size="25" letter-spacing="5">HISTORY SHORTS STUDIO</text>'+heading+caption+'<rect x="78" y="1780" width="924" height="7" fill="#7dd3c7"/></svg>');
+ layers.push({input:overlay,left:0,top:0});
+ const dest=path.join(OUT,"scene-"+index+".png"); await sharp(base).composite(layers).png().toFile(dest); return dest;
+}
+function makeSrt(text,duration,file) {
+ const words=text.trim().split(/\s+/),chunks=[]; for(let i=0;i<words.length;i+=7)chunks.push(words.slice(i,i+7).join(" "));
+ function stamp(t){const ms=Math.round(t*1000),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),z=ms%1000;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+","+String(z).padStart(3,"0");}
+ fs.writeFileSync(file,chunks.map(function(x,i){return (i+1)+"\n"+stamp(duration*i*7/words.length)+" --> "+stamp(duration*Math.min(words.length,(i+1)*7)/words.length)+"\n"+x+"\n";}).join("\n"));
+}
+async function render(ep,world,assets) {
+ const voice=path.join(OUT,"voice.mp3"),voiceId=env("ELEVENLABS_VOICE_ID");
+ const tts=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId)+"?output_format=mp3_44100_128",{method:"POST",headers:{"xi-api-key":env("ELEVENLABS_API_KEY"),"Content-Type":"application/json"},body:JSON.stringify({text:ep.narration,model_id:"eleven_multilingual_v2",voice_settings:{stability:.5,similarity_boost:.78,style:.2,use_speaker_boost:true}})});
+ if(!tts.ok)throw new Error("ElevenLabs TTS error "+tts.status+": "+(await tts.text()).slice(0,400)); fs.writeFileSync(voice,Buffer.from(await tts.arrayBuffer()));
+ const probe=await run("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",voice]),duration=Number(probe.stdout.trim());
+ const imgs=[]; for(let i=0;i<ep.scenes.length;i++)imgs.push(await makeScene(ep,ep.scenes[i],i+1,world,assets[i]));
+ const weights=ep.scenes.map(function(s){return Math.max(1,s.caption.length+s.heading.length);}),sum=weights.reduce(function(a,b){return a+b;},0),args=[],filters=[];
+ for(let i=0;i<imgs.length;i++){
+  const seconds=duration*weights[i]/sum;
+  args.push("-loop","1","-framerate","30","-t",seconds.toFixed(3),"-i",imgs[i]);
+  filters.push("["+i+":v]scale=1188:2112,zoompan=z='min(zoom+0.0002,1.08)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s="+W+"x"+H+":fps=30,setsar=1,format=yuv420p[v"+i+"]");
+ }
+ args.push("-i",voice);
+ filters.push(imgs.map(function(_,i){return "[v"+i+"]";}).join("")+"concat=n="+imgs.length+":v=1:a=0[v]");
+ const music=path.join(ROOT,"assets/music/background.mp3");
+ if(!fs.existsSync(music))throw new Error("Add a licensed YouTube Audio Library track at assets/music/background.mp3 before publishing.");
+ args.push("-stream_loop","-1","-i",music);
+ filters.push("["+ (imgs.length+1) +":a]volume=0.12[m];["+imgs.length+":a]volume=1[voc];[voc][m]amix=inputs=2:duration=first[a]");
+ args.push("-filter_complex",filters.join(";"),"-map","[v]","-map","[a]","-t",duration.toFixed(2),"-c:v","libx264","-preset","medium","-crf","19","-c:a","aac","-b:a","192k","-movflags","+faststart",path.join(OUT,"raw.mp4"));
+ await run("ffmpeg",args,{maxBuffer:20*1024*1024});
+ const srt=path.join(OUT,"captions.srt"); makeSrt(ep.narration,duration,srt);
+ await run("ffmpeg",["-y","-i",path.join(OUT,"raw.mp4"),"-vf","subtitles="+srt+":force_style='FontName=Arial,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Alignment=2,MarginV=240'","-c:v","libx264","-preset","fast","-crf","19","-c:a","copy",path.join(OUT,"short.mp4")],{maxBuffer:20*1024*1024});
+ const thumbText=wrap(ep.thumbnail_text||ep.title,16).slice(0,3).map(function(x,i){return '<text x="65" y="'+(430+i*105)+'" fill="white" font-size="88" font-weight="900">'+esc(x)+'</text>';}).join("");
+ const thumbSvg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="1280" height="720" fill="#102235" opacity=".5"/><rect x="35" y="35" width="1210" height="650" rx="30" fill="none" stroke="#7dd3c7" stroke-width="8"/><text x="65" y="115" fill="#7dd3c7" font-size="28">HISTORY SHORTS</text>'+thumbText+'</svg>');
+ await sharp(imgs[0]).resize(1280,720,{fit:"cover"}).composite([{input:await sharp(thumbSvg).png().toBuffer()}]).jpeg({quality:92}).toFile(path.join(OUT,"thumbnail.jpg"));
+ return {video:path.join(OUT,"short.mp4")};
+}
+async function publish(ep,media,credits) {
+ const auth=new google.auth.OAuth2(env("YOUTUBE_CLIENT_ID"),env("YOUTUBE_CLIENT_SECRET")); auth.setCredentials({refresh_token:env("YOUTUBE_REFRESH_TOKEN")});
+ const yt=google.youtube({version:"v3",auth});
+ const sources=(ep.sources||[]).map(function(s){return "- "+s.title+": "+s.url;}).join("\n");
+ const assetCredits=credits.map(function(x){return "- "+x.credit;}).join("\n");
+ const desc=[ep.description,"SOURCES",sources,"VISUAL CREDITS",assetCredits,"MUSIC",process.env.MUSIC_ATTRIBUTION||"YouTube Audio Library track; see channel music records.","#Shorts "+(ep.hashtags||[]).join(" ")].join("\n\n");
+ const res=await yt.videos.insert({part:["snippet","status"],requestBody:{snippet:{title:ep.title.slice(0,100),description:desc,tags:(ep.tags||[]).slice(0,20),categoryId:"27"},status:{privacyStatus:"public",selfDeclaredMadeForKids:false}},media:{body:fs.createReadStream(media.video)}});
+ try { await yt.thumbnails.set({videoId:res.data.id,media:{body:fs.createReadStream(path.join(OUT,"thumbnail.jpg"))}}); }
+ catch(e) { console.warn("Video uploaded but thumbnail API failed: "+e.message); }
+ return res.data;
+}
+async function main() {
+ fs.mkdirSync(OUT,{recursive:true});
+ const stateFile=path.join(ROOT,"schedule-state.json"),state=fs.existsSync(stateFile)?JSON.parse(fs.readFileSync(stateFile,"utf8")):{last_published_at:null,used_topic_ids:[]};
+ if(state.last_published_at&&Date.now()-Date.parse(state.last_published_at)<48*3600000){console.log("Not due: 48-hour minimum interval enforced.");return;}
+ const topics=YAML.parse(fs.readFileSync(path.join(ROOT,"topics.yml"),"utf8")).topics;
+ const used=new Set(state.used_topic_ids||[]),topic=topics.find(function(t){return !used.has(t.id);});
+ if(!topic)throw new Error("All backlog topics used; add more topics.");
+ console.log("Researching next topic: "+topic.title);
+ const episode=await research(topic),world=getWorld(),assets=[],credits=[];
+ for(let i=0;i<episode.scenes.length;i++){
+  const dest=path.join(OUT,"commons-"+(i+1)+".jpg"),asset=await commons(episode.scenes[i].visual_query||topic.title,dest);
+  assets.push(asset); if(asset)credits.push(asset); await new Promise(function(resolve){setTimeout(resolve,300);});
+ }
+ if(credits.length<2)throw new Error("Fewer than two reusable license-filtered Commons images found; upload stopped.");
+ const media=await render(episode,world,assets),uploaded=await publish(episode,media,credits);
+ state.last_published_at=new Date().toISOString();state.last_video_id=uploaded.id;state.last_topic_id=topic.id;
+ state.used_topic_ids=(state.used_topic_ids||[]).concat([topic.id]);
+ fs.writeFileSync(stateFile,JSON.stringify(state,null,2)+"\n");
+ fs.writeFileSync(path.join(OUT,"episode.json"),JSON.stringify({topic:topic,episode:episode,asset_credits:credits,video_id:uploaded.id},null,2));
+ console.log("Published public Short: https://youtube.com/shorts/"+uploaded.id);
+}
+main().catch(function(e){console.error(e);process.exitCode=1;});
