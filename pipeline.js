@@ -104,8 +104,8 @@ async function render(ep,world,assets) {
  }
  args.push("-i",voice);
  filters.push(imgs.map(function(_,i){return "[v"+i+"]";}).join("")+"concat=n="+imgs.length+":v=1:a=0[v]");
- const music=path.join(ROOT,"assets/music/background.mp3");
- if(!fs.existsSync(music))throw new Error("Add a licensed YouTube Audio Library track at assets/music/background.mp3 before publishing.");
+ const music=path.join(ROOT,"bgm.mp3");
+ if(!fs.existsSync(music))throw new Error("Add your licensed BGM file as bgm.mp3 in the repository root before publishing.");
  args.push("-stream_loop","-1","-i",music);
  filters.push("["+ (imgs.length+1) +":a]volume=0.12[m];["+imgs.length+":a]volume=1[voc];[voc][m]amix=inputs=2:duration=first[a]");
  args.push("-filter_complex",filters.join(";"),"-map","[v]","-map","[a]","-t",duration.toFixed(2),"-c:v","libx264","-preset","medium","-crf","19","-c:a","aac","-b:a","192k","-movflags","+faststart",path.join(OUT,"raw.mp4"));
