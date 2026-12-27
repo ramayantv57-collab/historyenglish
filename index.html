@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>History Shorts Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">HS</div>
+      <div><p class="eyebrow">SHORT-FORM DOCUMENTARY WORKFLOW</p><h1>History Shorts Studio</h1></div>
+      <span class="status">YAML editor</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">CREATE · RENDER · PUBLISH</p>
+      <h2>Turn a researched idea into a vertical short.</h2>
+      <p>Edit the story and scene cards here, then export <code>shorts.yml</code>. The GitHub Actions workflow can render it and upload it to YouTube after your API secrets are configured.</p>
+    </section>
+
+    <form id="short-form">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">01 / STORY</p><h3>Video details</h3></div></div>
+        <label>Topic<input id="topic" required value="Why Greenland Looks Bigger Than Africa"></label>
+        <label>YouTube title<input id="title" required maxlength="100" value="The Mercator Map Trick That Makes Greenland Look Huge"></label>
+        <label>Description<textarea id="description" rows="3">Maps can distort our sense of scale. Here's why the Mercator projection makes Greenland look enormous—and what the real area comparison tells us.</textarea></label>
+        <label>Narration<textarea id="narration" rows="7" required>Look at most world maps and Greenland seems almost as big as Africa. But that's a trick of the map, not the planet. The Mercator projection stretches land near the poles so that directions stay useful for navigation. Greenland is about 2.2 million square kilometres. Africa is about 30.4 million. That means Africa is roughly fourteen times larger. So the next time a world map surprises you, remember: every flat map makes compromises. The Earth is round, and scale matters.</textarea></label>
+        <label>Tags <span class="hint">comma separated</span><input id="tags" value="geography, maps, history, shorts, world facts"></label>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">02 / VISUAL STORY</p><h3>Scene cards</h3></div><button type="button" class="secondary" id="add-scene">+ Add scene</button></div>
+        <div id="scenes"></div>
+      </section>
+
+      <section class="panel settings">
+        <div class="section-heading"><div><p class="eyebrow">03 / OUTPUT</p><h3>Publishing defaults</h3></div></div>
+        <div class="two-col">
+          <label>Voice provider<select id="voice-provider"><option value="elevenlabs">ElevenLabs</option></select></label>
+          <label>Voice ID<input id="voice-id" placeholder="Set ELEVENLABS_VOICE_ID in GitHub Secrets"></label>
+          <label>Video visibility<select id="privacy"><option value="private">Private (recommended for testing)</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></label>
+          <label>Target length<select id="length"><option value="45">About 45 seconds</option><option value="30">About 30 seconds</option><option value="60">About 60 seconds</option></select></label>
+        </div>
+        <p class="note">The selected voice ID must belong to a voice you are authorized to use. “Brian Multilingual” can be selected in your voice provider account if available to you; enter its voice ID above.</p>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="primary">Export shorts.yml</button>
+        <button type="button" class="secondary" id="preview">Preview story</button>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="panel preview-panel" id="preview-panel" hidden>
+      <p class="eyebrow">STORY PREVIEW</p><h3 id="preview-title"></h3><div id="preview-scenes"></div>
+    </section>
+
+    <footer>Research every claim and check image, map, music, and voice rights before publishing. The first upload should remain private until reviewed.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
