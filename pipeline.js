@@ -107,7 +107,7 @@ async function render(ep,world,assets) {
  const music=path.join(ROOT,"bgm.mp3");
  if(!fs.existsSync(music))throw new Error("Add your licensed BGM file as bgm.mp3 in the repository root before publishing.");
  args.push("-stream_loop","-1","-i",music);
- filters.push("["+ (imgs.length+1) +":a]volume=0.12[m];["+imgs.length+":a]volume=1[voc];[voc][m]amix=inputs=2:duration=first[a]");
+ filters.push("["+ (imgs.length+1) +":a]volume=0.05[m];["+imgs.length+":a]volume=1[voc];[voc][m]amix=inputs=2:duration=first[a]");
  args.push("-filter_complex",filters.join(";"),"-map","[v]","-map","[a]","-t",duration.toFixed(2),"-c:v","libx264","-preset","medium","-crf","19","-c:a","aac","-b:a","192k","-movflags","+faststart",path.join(OUT,"raw.mp4"));
  await run("ffmpeg",args,{maxBuffer:20*1024*1024});
  const srt=path.join(OUT,"captions.srt"); makeSrt(ep.narration,duration,srt);
