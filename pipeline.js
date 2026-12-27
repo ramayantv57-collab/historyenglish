@@ -18,7 +18,7 @@ async function ai(prompt) {
  const configuredModel=process.env.GEMINI_MODEL||'';
  const model=(!configuredModel||configuredModel==='gemini-2.5-flash')?'gemini-3.5-flash-lite':configuredModel;
  const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(env('GEMINI_API_KEY'));
- const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.35}})});
+ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.35}})});
  if(!r.ok) throw new Error('Gemini API error '+r.status+': '+(await r.text()).slice(0,500));
  const d=await r.json();
  const t=(d.candidates||[]).flatMap(x=>x.content?.parts||[]).map(x=>x.text||'').join('\n');
