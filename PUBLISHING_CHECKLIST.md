@@ -17,7 +17,7 @@
 - Simple SVG isometric and cross-section diagrams, zoom motion, and captions are rendered into each vertical video.
 
 ## Music
-- The required file is `assets/music/background.mp3`.
+- The required file is `bgm.mp3` in the repository root (the file already uploaded to this repository).
 - Set the exact credit line in the `MUSIC_ATTRIBUTION` GitHub Actions secret.
 - The pipeline refuses to publish if either is missing.
 
