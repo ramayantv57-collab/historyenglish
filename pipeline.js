@@ -15,13 +15,17 @@ function env(n) { if (!process.env[n]) throw new Error("Missing GitHub secret: "
 function esc(s) { return String(s || "").replace(/[&<>"]/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function wrap(s, max) { const out=[]; let line=""; String(s).split(/\s+/).forEach(function(w){ if ((line+" "+w).trim().length>max && line) {out.push(line);line=w;} else line=(line+" "+w).trim(); }); if(line)out.push(line); return out; }
 async function ai(prompt) {
- const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{Authorization:"Bearer "+env("OPENAI_API_KEY"),"Content-Type":"application/json"},body:JSON.stringify({model:process.env.OPENAI_MODEL||"gpt-4.1",tools:[{type:"web_search"}],input:prompt})});
- if(!r.ok) throw new Error("OpenAI API error "+r.status+": "+(await r.text()).slice(0,400));
- const d=await r.json(); const t=(d.output||[]).flatMap(function(x){return x.content||[];}).filter(function(x){return x.type==="output_text";}).map(function(x){return x.text;}).join("\n")||d.output_text||"";
- const m=t.match(/\{[\s\S]*\}/); if(!m)throw new Error("Research response was not JSON"); return JSON.parse(m[0]);
+ const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+ const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(env('GEMINI_API_KEY'));
+ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.35,responseMimeType:'application/json'}})});
+ if(!r.ok) throw new Error('Gemini API error '+r.status+': '+(await r.text()).slice(0,500));
+ const d=await r.json();
+ const t=(d.candidates||[]).flatMap(x=>x.content?.parts||[]).map(x=>x.text||'').join('\n');
+ const m=t.match(/\{[\s\S]*\}/); if(!m) throw new Error('Gemini response was not valid JSON: '+t.slice(0,300));
+ return JSON.parse(m[0]);
 }
 async function research(topic) {
- const prompt="Research this topic with web search: "+topic.title+". Write a fact-checked 40-58 second YouTube Short for US/UK/European English viewers, natural warm American documentary narration. Prefer primary sources, museums, universities and government sources. Do not invent facts or dates; flag disputed details. Return ONLY JSON with keys title, description, tags (8-15), hashtags (3), thumbnail_text (2-5 words), narration (100-135 words), sources (at least 2 objects with title/url), scenes (5-7 objects with heading, caption, visual_query for Wikimedia Commons, map_highlight array of real country/region names, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array). Use diagrams to explain concepts that photos cannot explain. If reliable sources unavailable return {error:'insufficient sources'}.";
+ const prompt="Research this topic with Google Search grounding: "+topic.title+". Write a fact-checked 40-58 second YouTube Short for US/UK/European English viewers, natural warm American documentary narration. Prefer primary sources, museums, universities and government sources. Do not invent facts or dates; flag disputed details. Return ONLY JSON with keys title, description, tags (8-15), hashtags (3), thumbnail_text (2-5 words), narration (100-135 words), sources (at least 2 objects with title/url), scenes (5-7 objects with heading, caption, visual_query for Wikimedia Commons, map_highlight array of real country/region names, diagram_type none/timeline/route/comparison/cross_section, diagram_labels array). Use diagrams to explain concepts that photos cannot explain. If reliable sources unavailable return {error:'insufficient sources'}.";
  const e=await ai(prompt);
  if(e.error||!e.title||!e.narration||!Array.isArray(e.scenes)||e.scenes.length<4||!Array.isArray(e.sources)||e.sources.length<2)throw new Error("Episode failed research quality checks");
  if(e.narration.trim().split(/\s+/).length<85)throw new Error("Narration is too short");
@@ -87,9 +91,8 @@ function makeSrt(text,duration,file) {
  fs.writeFileSync(file,chunks.map(function(x,i){return (i+1)+"\n"+stamp(duration*i*7/words.length)+" --> "+stamp(duration*Math.min(words.length,(i+1)*7)/words.length)+"\n"+x+"\n";}).join("\n"));
 }
 async function render(ep,world,assets) {
- const voice=path.join(OUT,"voice.mp3"),voiceId=env("ELEVENLABS_VOICE_ID");
- const tts=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(voiceId)+"?output_format=mp3_44100_128",{method:"POST",headers:{"xi-api-key":env("ELEVENLABS_API_KEY"),"Content-Type":"application/json"},body:JSON.stringify({text:ep.narration,model_id:"eleven_multilingual_v2",voice_settings:{stability:.5,similarity_boost:.78,style:.2,use_speaker_boost:true}})});
- if(!tts.ok)throw new Error("ElevenLabs TTS error "+tts.status+": "+(await tts.text()).slice(0,400)); fs.writeFileSync(voice,Buffer.from(await tts.arrayBuffer()));
+ const voice=path.join(OUT,"voice.mp3");
+ await run("edge-tts",["--voice","en-US-BrianMultilingualNeural","--text",ep.narration,"--write-media",voice],{maxBuffer:10*1024*1024});
  const probe=await run("ffprobe",["-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",voice]),duration=Number(probe.stdout.trim());
  const imgs=[]; for(let i=0;i<ep.scenes.length;i++)imgs.push(await makeScene(ep,ep.scenes[i],i+1,world,assets[i]));
  const weights=ep.scenes.map(function(s){return Math.max(1,s.caption.length+s.heading.length);}),sum=weights.reduce(function(a,b){return a+b;},0),args=[],filters=[];
