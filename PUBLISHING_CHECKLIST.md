@@ -2,26 +2,30 @@
 
 ## Topic and research
 - The `topics.yml` file contains 200 ideas, not verified scripts.
-- `pipeline.js` uses OpenAI Responses web search to create a script, 5-7 scenes, SEO metadata and a source list for the next unused topic.
-- AI can still misread evidence. Review source links and factual claims in each workflow artifact regularly.
+- `pipeline.js` uses the Gemini API with Google Search grounding to create a sourced script, 5-7 scenes, SEO metadata and source links.
+- AI can still misread evidence. Review factual claims and source links in workflow artifacts regularly.
+
+## Narration
+- Narration uses Microsoft Edge TTS voice `en-US-BrianMultilingualNeural` via the `edge-tts` command-line package.
+- No ElevenLabs API key or voice ID is required.
 
 ## Visual assets and maps
-- The pipeline searches Wikimedia Commons, downloads large image derivatives, and accepts files whose metadata indicates CC BY, CC BY-SA, CC0 or public domain.
-- It writes asset attribution into the YouTube description and stops if fewer than two accepted images are found.
+- The pipeline searches Wikimedia Commons and filters metadata for CC BY, CC BY-SA, CC0 or public-domain labels.
+- Asset credits are added to the YouTube description; publishing stops if fewer than two suitable images are found.
 - A Natural Earth map is rendered with scene-requested region highlights. This is modern geography; historical borders need a separate period-specific GIS dataset.
 - Simple SVG isometric and cross-section diagrams, zoom motion, and captions are rendered into each vertical video.
 
 ## Music
-- Add `assets/music/background.mp3` from YouTube Studio Audio Library after checking that specific track's terms.
+- The required file is `assets/music/background.mp3`.
 - Set the exact credit line in the `MUSIC_ATTRIBUTION` GitHub Actions secret.
 - The pipeline refuses to publish if either is missing.
 
 ## SEO and upload
-- The generated package includes a concise title, description, tags, hashtags, source links, asset credits and a 1280×720 thumbnail.
-- Videos upload with public visibility. The workflow runs daily but the script enforces a minimum 48-hour gap between successful uploads.
-- The thumbnail upload is attempted through the YouTube Data API; channel eligibility can affect it.
+- The generated package includes a title, description, tags, hashtags, source links, asset credits and a 1280x720 thumbnail.
+- Videos upload with public visibility. The workflow runs daily but enforces a minimum 48-hour gap between successful uploads.
+- YouTube API quota, copyright review and scheduled-workflow delays still apply.
 
 ## Required GitHub Actions secrets
-`OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, and `MUSIC_ATTRIBUTION`.
+`GEMINI_API_KEY`, `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, and `MUSIC_ATTRIBUTION`.
 
-Public automation means videos can go live without manual approval. Verify credentials, music rights, and a test run before relying on it. YouTube API quota, copyright review, and scheduled-workflow delays still apply.
+Public automation means videos can go live without manual approval. Verify credentials, music rights, and a test run before relying on it.
