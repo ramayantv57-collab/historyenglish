@@ -27,9 +27,9 @@ scenes:
     caption: "Africa is roughly fourteen times larger than Greenland."
 voice:
   provider: "elevenlabs"
-  voice_id: null
+  voice_id: null # configure ELEVENLABS_VOICE_ID with a natural alternative voice
 video:
   target_seconds: 45
   width: 1080
   height: 1920
-  privacy_status: "private"
+  privacy_status: "public"
