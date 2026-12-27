@@ -15,7 +15,8 @@ function env(n) { if (!process.env[n]) throw new Error("Missing GitHub secret: "
 function esc(s) { return String(s || "").replace(/[&<>"]/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function wrap(s, max) { const out=[]; let line=""; String(s).split(/\s+/).forEach(function(w){ if ((line+" "+w).trim().length>max && line) {out.push(line);line=w;} else line=(line+" "+w).trim(); }); if(line)out.push(line); return out; }
 async function ai(prompt) {
- const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+ const configuredModel=process.env.GEMINI_MODEL||'';
+ const model=(!configuredModel||configuredModel==='gemini-2.5-flash')?'gemini-3.5-flash-lite':configuredModel;
  const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(env('GEMINI_API_KEY'));
  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.35}})});
  if(!r.ok) throw new Error('Gemini API error '+r.status+': '+(await r.text()).slice(0,500));
