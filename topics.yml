@@ -1,0 +1,1403 @@
+# 200-topic editorial backlog. These are ideas, not fact-checked scripts.
+# Research each topic, add sourced narration and scene data, then approve before publishing.
+topics:
+  - id: "true-scale-geography-01"
+    category: "true-scale-geography"
+    title: "How Big Is Texas Compared With European Countries?"
+    research_query: "How Big Is Texas Compared With European Countries? reliable historical sources dates figures"
+    visual_query: "How Big Is Texas Compared With European Countries? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-02"
+    category: "true-scale-geography"
+    title: "Why Greenland Looks Bigger Than Africa on Some Maps"
+    research_query: "Why Greenland Looks Bigger Than Africa on Some Maps reliable historical sources dates figures"
+    visual_query: "Why Greenland Looks Bigger Than Africa on Some Maps Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-03"
+    category: "true-scale-geography"
+    title: "Alaska vs the United Kingdom, France and Germany"
+    research_query: "Alaska vs the United Kingdom, France and Germany reliable historical sources dates figures"
+    visual_query: "Alaska vs the United Kingdom, France and Germany Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-04"
+    category: "true-scale-geography"
+    title: "How Many Japans Fit Inside California?"
+    research_query: "How Many Japans Fit Inside California? reliable historical sources dates figures"
+    visual_query: "How Many Japans Fit Inside California? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-05"
+    category: "true-scale-geography"
+    title: "The Mediterranean Sea Compared With the United States"
+    research_query: "The Mediterranean Sea Compared With the United States reliable historical sources dates figures"
+    visual_query: "The Mediterranean Sea Compared With the United States Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-06"
+    category: "true-scale-geography"
+    title: "Australia Compared With the Moon"
+    research_query: "Australia Compared With the Moon reliable historical sources dates figures"
+    visual_query: "Australia Compared With the Moon Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-07"
+    category: "true-scale-geography"
+    title: "The True Size of Russia Compared With Pluto"
+    research_query: "The True Size of Russia Compared With Pluto reliable historical sources dates figures"
+    visual_query: "The True Size of Russia Compared With Pluto Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-08"
+    category: "true-scale-geography"
+    title: "How Big Is the Sahara Desert?"
+    research_query: "How Big Is the Sahara Desert? reliable historical sources dates figures"
+    visual_query: "How Big Is the Sahara Desert? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-09"
+    category: "true-scale-geography"
+    title: "India Compared With Europe: The Real Scale"
+    research_query: "India Compared With Europe: The Real Scale reliable historical sources dates figures"
+    visual_query: "India Compared With Europe: The Real Scale Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-10"
+    category: "true-scale-geography"
+    title: "The Great Lakes Compared With Entire Countries"
+    research_query: "The Great Lakes Compared With Entire Countries reliable historical sources dates figures"
+    visual_query: "The Great Lakes Compared With Entire Countries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-11"
+    category: "true-scale-geography"
+    title: "Madagascar Compared With the United Kingdom"
+    research_query: "Madagascar Compared With the United Kingdom reliable historical sources dates figures"
+    visual_query: "Madagascar Compared With the United Kingdom Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-12"
+    category: "true-scale-geography"
+    title: "How Long Is the Nile Compared With the Amazon?"
+    research_query: "How Long Is the Nile Compared With the Amazon? reliable historical sources dates figures"
+    visual_query: "How Long Is the Nile Compared With the Amazon? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-13"
+    category: "true-scale-geography"
+    title: "The Size of the Pacific Ocean Explained"
+    research_query: "The Size of the Pacific Ocean Explained reliable historical sources dates figures"
+    visual_query: "The Size of the Pacific Ocean Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-14"
+    category: "true-scale-geography"
+    title: "How Much of Earth Is Actually Habitable?"
+    research_query: "How Much of Earth Is Actually Habitable? reliable historical sources dates figures"
+    visual_query: "How Much of Earth Is Actually Habitable? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-15"
+    category: "true-scale-geography"
+    title: "The World's Largest Islands to Scale"
+    research_query: "The World's Largest Islands to Scale reliable historical sources dates figures"
+    visual_query: "The World's Largest Islands to Scale Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-16"
+    category: "true-scale-geography"
+    title: "The True Size of Antarctica"
+    research_query: "The True Size of Antarctica reliable historical sources dates figures"
+    visual_query: "The True Size of Antarctica Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-17"
+    category: "true-scale-geography"
+    title: "The Caspian Sea Compared With Japan"
+    research_query: "The Caspian Sea Compared With Japan reliable historical sources dates figures"
+    visual_query: "The Caspian Sea Compared With Japan Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-18"
+    category: "true-scale-geography"
+    title: "How Big Is the Arabian Peninsula?"
+    research_query: "How Big Is the Arabian Peninsula? reliable historical sources dates figures"
+    visual_query: "How Big Is the Arabian Peninsula? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-19"
+    category: "true-scale-geography"
+    title: "The Great Barrier Reef at Real Scale"
+    research_query: "The Great Barrier Reef at Real Scale reliable historical sources dates figures"
+    visual_query: "The Great Barrier Reef at Real Scale Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-20"
+    category: "true-scale-geography"
+    title: "How Many United Kingdoms Fit Inside China?"
+    research_query: "How Many United Kingdoms Fit Inside China? reliable historical sources dates figures"
+    visual_query: "How Many United Kingdoms Fit Inside China? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-21"
+    category: "true-scale-geography"
+    title: "The Distance Across the United States vs Europe"
+    research_query: "The Distance Across the United States vs Europe reliable historical sources dates figures"
+    visual_query: "The Distance Across the United States vs Europe Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-22"
+    category: "true-scale-geography"
+    title: "The Himalayas Compared With the Alps"
+    research_query: "The Himalayas Compared With the Alps reliable historical sources dates figures"
+    visual_query: "The Himalayas Compared With the Alps Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-23"
+    category: "true-scale-geography"
+    title: "The World's Biggest Deserts Compared"
+    research_query: "The World's Biggest Deserts Compared reliable historical sources dates figures"
+    visual_query: "The World's Biggest Deserts Compared Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-24"
+    category: "true-scale-geography"
+    title: "The Baltic Sea Compared With the Black Sea"
+    research_query: "The Baltic Sea Compared With the Black Sea reliable historical sources dates figures"
+    visual_query: "The Baltic Sea Compared With the Black Sea Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-25"
+    category: "true-scale-geography"
+    title: "How Large Is the Amazon Basin?"
+    research_query: "How Large Is the Amazon Basin? reliable historical sources dates figures"
+    visual_query: "How Large Is the Amazon Basin? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-26"
+    category: "true-scale-geography"
+    title: "The Real Size of New Zealand on a World Map"
+    research_query: "The Real Size of New Zealand on a World Map reliable historical sources dates figures"
+    visual_query: "The Real Size of New Zealand on a World Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-27"
+    category: "true-scale-geography"
+    title: "The Philippines Compared With Italy"
+    research_query: "The Philippines Compared With Italy reliable historical sources dates figures"
+    visual_query: "The Philippines Compared With Italy Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-28"
+    category: "true-scale-geography"
+    title: "How Big Is the Congo Rainforest?"
+    research_query: "How Big Is the Congo Rainforest? reliable historical sources dates figures"
+    visual_query: "How Big Is the Congo Rainforest? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-29"
+    category: "true-scale-geography"
+    title: "The Length of Chile Explained on a Globe"
+    research_query: "The Length of Chile Explained on a Globe reliable historical sources dates figures"
+    visual_query: "The Length of Chile Explained on a Globe Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-30"
+    category: "true-scale-geography"
+    title: "The World's Narrowest Countries"
+    research_query: "The World's Narrowest Countries reliable historical sources dates figures"
+    visual_query: "The World's Narrowest Countries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-31"
+    category: "true-scale-geography"
+    title: "The Largest Lakes Compared With Countries"
+    research_query: "The Largest Lakes Compared With Countries reliable historical sources dates figures"
+    visual_query: "The Largest Lakes Compared With Countries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-32"
+    category: "true-scale-geography"
+    title: "The Real Scale of the Arctic Circle"
+    research_query: "The Real Scale of the Arctic Circle reliable historical sources dates figures"
+    visual_query: "The Real Scale of the Arctic Circle Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-33"
+    category: "true-scale-geography"
+    title: "How Big Is the Gobi Desert?"
+    research_query: "How Big Is the Gobi Desert? reliable historical sources dates figures"
+    visual_query: "How Big Is the Gobi Desert? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-34"
+    category: "true-scale-geography"
+    title: "The Andes Compared With the Rockies"
+    research_query: "The Andes Compared With the Rockies reliable historical sources dates figures"
+    visual_query: "The Andes Compared With the Rockies Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-35"
+    category: "true-scale-geography"
+    title: "The Shape and Scale of Indonesia"
+    research_query: "The Shape and Scale of Indonesia reliable historical sources dates figures"
+    visual_query: "The Shape and Scale of Indonesia Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-36"
+    category: "true-scale-geography"
+    title: "The Distance From London to New York on a Globe"
+    research_query: "The Distance From London to New York on a Globe reliable historical sources dates figures"
+    visual_query: "The Distance From London to New York on a Globe Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-37"
+    category: "true-scale-geography"
+    title: "How Much Bigger Is Africa Than Greenland?"
+    research_query: "How Much Bigger Is Africa Than Greenland? reliable historical sources dates figures"
+    visual_query: "How Much Bigger Is Africa Than Greenland? Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-38"
+    category: "true-scale-geography"
+    title: "The World's Most Remote Islands Mapped"
+    research_query: "The World's Most Remote Islands Mapped reliable historical sources dates figures"
+    visual_query: "The World's Most Remote Islands Mapped Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-39"
+    category: "true-scale-geography"
+    title: "The Size of the Indian Ocean Explained"
+    research_query: "The Size of the Indian Ocean Explained reliable historical sources dates figures"
+    visual_query: "The Size of the Indian Ocean Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "true-scale-geography-40"
+    category: "true-scale-geography"
+    title: "Why Every Flat World Map Distorts Something"
+    research_query: "Why Every Flat World Map Distorts Something reliable historical sources dates figures"
+    visual_query: "Why Every Flat World Map Distorts Something Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-01"
+    category: "border-evolution"
+    title: "How Europe's Borders Changed Between 1914 and 1923"
+    research_query: "How Europe's Borders Changed Between 1914 and 1923 reliable historical sources dates figures"
+    visual_query: "How Europe's Borders Changed Between 1914 and 1923 Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-02"
+    category: "border-evolution"
+    title: "How Germany's Borders Changed in the 20th Century"
+    research_query: "How Germany's Borders Changed in the 20th Century reliable historical sources dates figures"
+    visual_query: "How Germany's Borders Changed in the 20th Century Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-03"
+    category: "border-evolution"
+    title: "The Rise and Fall of the Polish-Lithuanian Commonwealth"
+    research_query: "The Rise and Fall of the Polish-Lithuanian Commonwealth reliable historical sources dates figures"
+    visual_query: "The Rise and Fall of the Polish-Lithuanian Commonwealth Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-04"
+    category: "border-evolution"
+    title: "How the Roman Empire Expanded and Contracted"
+    research_query: "How the Roman Empire Expanded and Contracted reliable historical sources dates figures"
+    visual_query: "How the Roman Empire Expanded and Contracted Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-05"
+    category: "border-evolution"
+    title: "How the Ottoman Empire Changed Europe's Map"
+    research_query: "How the Ottoman Empire Changed Europe's Map reliable historical sources dates figures"
+    visual_query: "How the Ottoman Empire Changed Europe's Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-06"
+    category: "border-evolution"
+    title: "The Borders of France Through the Centuries"
+    research_query: "The Borders of France Through the Centuries reliable historical sources dates figures"
+    visual_query: "The Borders of France Through the Centuries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-07"
+    category: "border-evolution"
+    title: "How Italy Became One Country"
+    research_query: "How Italy Became One Country reliable historical sources dates figures"
+    visual_query: "How Italy Became One Country Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-08"
+    category: "border-evolution"
+    title: "The Unification of Germany Explained on a Map"
+    research_query: "The Unification of Germany Explained on a Map reliable historical sources dates figures"
+    visual_query: "The Unification of Germany Explained on a Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-09"
+    category: "border-evolution"
+    title: "How the United States Expanded Westward"
+    research_query: "How the United States Expanded Westward reliable historical sources dates figures"
+    visual_query: "How the United States Expanded Westward Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-10"
+    category: "border-evolution"
+    title: "How Mexico's Borders Changed in the 19th Century"
+    research_query: "How Mexico's Borders Changed in the 19th Century reliable historical sources dates figures"
+    visual_query: "How Mexico's Borders Changed in the 19th Century Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-11"
+    category: "border-evolution"
+    title: "The Changing Map of the Balkans"
+    research_query: "The Changing Map of the Balkans reliable historical sources dates figures"
+    visual_query: "The Changing Map of the Balkans Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-12"
+    category: "border-evolution"
+    title: "How the Soviet Union Formed and Dissolved"
+    research_query: "How the Soviet Union Formed and Dissolved reliable historical sources dates figures"
+    visual_query: "How the Soviet Union Formed and Dissolved Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-13"
+    category: "border-evolution"
+    title: "The Partitions of Poland Explained"
+    research_query: "The Partitions of Poland Explained reliable historical sources dates figures"
+    visual_query: "The Partitions of Poland Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-14"
+    category: "border-evolution"
+    title: "How Norway and Sweden Separated"
+    research_query: "How Norway and Sweden Separated reliable historical sources dates figures"
+    visual_query: "How Norway and Sweden Separated Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-15"
+    category: "border-evolution"
+    title: "The Changing Borders of the British Isles"
+    research_query: "The Changing Borders of the British Isles reliable historical sources dates figures"
+    visual_query: "The Changing Borders of the British Isles Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-16"
+    category: "border-evolution"
+    title: "The Map of the Holy Roman Empire Explained"
+    research_query: "The Map of the Holy Roman Empire Explained reliable historical sources dates figures"
+    visual_query: "The Map of the Holy Roman Empire Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-17"
+    category: "border-evolution"
+    title: "How the Mongol Empire Spread Across Eurasia"
+    research_query: "How the Mongol Empire Spread Across Eurasia reliable historical sources dates figures"
+    visual_query: "How the Mongol Empire Spread Across Eurasia Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-18"
+    category: "border-evolution"
+    title: "The Borders of China Through Dynasties"
+    research_query: "The Borders of China Through Dynasties reliable historical sources dates figures"
+    visual_query: "The Borders of China Through Dynasties Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-19"
+    category: "border-evolution"
+    title: "How the Mughal Empire Changed South Asia"
+    research_query: "How the Mughal Empire Changed South Asia reliable historical sources dates figures"
+    visual_query: "How the Mughal Empire Changed South Asia Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-20"
+    category: "border-evolution"
+    title: "The Birth of Modern Turkey on a Map"
+    research_query: "The Birth of Modern Turkey on a Map reliable historical sources dates figures"
+    visual_query: "The Birth of Modern Turkey on a Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-21"
+    category: "border-evolution"
+    title: "How Africa's Colonial Borders Were Drawn"
+    research_query: "How Africa's Colonial Borders Were Drawn reliable historical sources dates figures"
+    visual_query: "How Africa's Colonial Borders Were Drawn Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-22"
+    category: "border-evolution"
+    title: "The Changing Map of the Middle East Since 1918"
+    research_query: "The Changing Map of the Middle East Since 1918 reliable historical sources dates figures"
+    visual_query: "The Changing Map of the Middle East Since 1918 Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-23"
+    category: "border-evolution"
+    title: "How the Kingdom of Prussia Rose"
+    research_query: "How the Kingdom of Prussia Rose reliable historical sources dates figures"
+    visual_query: "How the Kingdom of Prussia Rose Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-24"
+    category: "border-evolution"
+    title: "The Formation of Switzerland's Cantons"
+    research_query: "The Formation of Switzerland's Cantons reliable historical sources dates figures"
+    visual_query: "The Formation of Switzerland's Cantons Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-25"
+    category: "border-evolution"
+    title: "How the Netherlands Gained Land From the Sea"
+    research_query: "How the Netherlands Gained Land From the Sea reliable historical sources dates figures"
+    visual_query: "How the Netherlands Gained Land From the Sea Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-26"
+    category: "border-evolution"
+    title: "The Changing Borders of Scandinavia"
+    research_query: "The Changing Borders of Scandinavia reliable historical sources dates figures"
+    visual_query: "The Changing Borders of Scandinavia Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-27"
+    category: "border-evolution"
+    title: "How the Czech Republic and Slovakia Split"
+    research_query: "How the Czech Republic and Slovakia Split reliable historical sources dates figures"
+    visual_query: "How the Czech Republic and Slovakia Split Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-28"
+    category: "border-evolution"
+    title: "The Map of Yugoslavia Before and After Its Breakup"
+    research_query: "The Map of Yugoslavia Before and After Its Breakup reliable historical sources dates figures"
+    visual_query: "The Map of Yugoslavia Before and After Its Breakup Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-29"
+    category: "border-evolution"
+    title: "How the Spanish Empire Changed the Americas"
+    research_query: "How the Spanish Empire Changed the Americas reliable historical sources dates figures"
+    visual_query: "How the Spanish Empire Changed the Americas Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-30"
+    category: "border-evolution"
+    title: "The Expansion of the Russian Empire"
+    research_query: "The Expansion of the Russian Empire reliable historical sources dates figures"
+    visual_query: "The Expansion of the Russian Empire Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-31"
+    category: "border-evolution"
+    title: "How the Kingdom of Italy Lost and Gained Territory"
+    research_query: "How the Kingdom of Italy Lost and Gained Territory reliable historical sources dates figures"
+    visual_query: "How the Kingdom of Italy Lost and Gained Territory Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-32"
+    category: "border-evolution"
+    title: "The History of the Korean Peninsula's Borders"
+    research_query: "The History of the Korean Peninsula's Borders reliable historical sources dates figures"
+    visual_query: "The History of the Korean Peninsula's Borders Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-33"
+    category: "border-evolution"
+    title: "How Vietnam Was Divided and Reunified"
+    research_query: "How Vietnam Was Divided and Reunified reliable historical sources dates figures"
+    visual_query: "How Vietnam Was Divided and Reunified Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-34"
+    category: "border-evolution"
+    title: "The Changing Map of Ireland"
+    research_query: "The Changing Map of Ireland reliable historical sources dates figures"
+    visual_query: "The Changing Map of Ireland Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-35"
+    category: "border-evolution"
+    title: "How the Byzantine Empire Lost Territory"
+    research_query: "How the Byzantine Empire Lost Territory reliable historical sources dates figures"
+    visual_query: "How the Byzantine Empire Lost Territory Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-36"
+    category: "border-evolution"
+    title: "The Borders of Ancient Egypt Through Time"
+    research_query: "The Borders of Ancient Egypt Through Time reliable historical sources dates figures"
+    visual_query: "The Borders of Ancient Egypt Through Time Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-37"
+    category: "border-evolution"
+    title: "The Map of the Carolingian Empire"
+    research_query: "The Map of the Carolingian Empire reliable historical sources dates figures"
+    visual_query: "The Map of the Carolingian Empire Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-38"
+    category: "border-evolution"
+    title: "How the United Arab Emirates Formed"
+    research_query: "How the United Arab Emirates Formed reliable historical sources dates figures"
+    visual_query: "How the United Arab Emirates Formed Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-39"
+    category: "border-evolution"
+    title: "The History of the Suez Canal Zone"
+    research_query: "The History of the Suez Canal Zone reliable historical sources dates figures"
+    visual_query: "The History of the Suez Canal Zone Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "border-evolution-40"
+    category: "border-evolution"
+    title: "The Changing Borders Around Constantinople"
+    research_query: "The Changing Borders Around Constantinople reliable historical sources dates figures"
+    visual_query: "The Changing Borders Around Constantinople Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-01"
+    category: "map-battles-strategy"
+    title: "How Hannibal Crossed the Alps: A Route Map"
+    research_query: "How Hannibal Crossed the Alps: A Route Map reliable historical sources dates figures"
+    visual_query: "How Hannibal Crossed the Alps: A Route Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-02"
+    category: "map-battles-strategy"
+    title: "The Siege of Vienna in 1683 Explained on One Map"
+    research_query: "The Siege of Vienna in 1683 Explained on One Map reliable historical sources dates figures"
+    visual_query: "The Siege of Vienna in 1683 Explained on One Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-03"
+    category: "map-battles-strategy"
+    title: "Why Napoleon's Supply Line Failed in Russia"
+    research_query: "Why Napoleon's Supply Line Failed in Russia reliable historical sources dates figures"
+    visual_query: "Why Napoleon's Supply Line Failed in Russia Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-04"
+    category: "map-battles-strategy"
+    title: "How the Battle of Marathon Changed Greek History"
+    research_query: "How the Battle of Marathon Changed Greek History reliable historical sources dates figures"
+    visual_query: "How the Battle of Marathon Changed Greek History Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-05"
+    category: "map-battles-strategy"
+    title: "The D-Day Landings Explained With a Map"
+    research_query: "The D-Day Landings Explained With a Map reliable historical sources dates figures"
+    visual_query: "The D-Day Landings Explained With a Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-06"
+    category: "map-battles-strategy"
+    title: "How the Battle of Waterloo Unfolded"
+    research_query: "How the Battle of Waterloo Unfolded reliable historical sources dates figures"
+    visual_query: "How the Battle of Waterloo Unfolded Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-07"
+    category: "map-battles-strategy"
+    title: "The Siege of Constantinople in 1453: The Geography"
+    research_query: "The Siege of Constantinople in 1453: The Geography reliable historical sources dates figures"
+    visual_query: "The Siege of Constantinople in 1453: The Geography Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-08"
+    category: "map-battles-strategy"
+    title: "How Alexander the Great Crossed the Persian Empire"
+    research_query: "How Alexander the Great Crossed the Persian Empire reliable historical sources dates figures"
+    visual_query: "How Alexander the Great Crossed the Persian Empire Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-09"
+    category: "map-battles-strategy"
+    title: "The Battle of Gaugamela Explained on a Map"
+    research_query: "The Battle of Gaugamela Explained on a Map reliable historical sources dates figures"
+    visual_query: "The Battle of Gaugamela Explained on a Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-10"
+    category: "map-battles-strategy"
+    title: "How the Spanish Armada Approached England"
+    research_query: "How the Spanish Armada Approached England reliable historical sources dates figures"
+    visual_query: "How the Spanish Armada Approached England Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-11"
+    category: "map-battles-strategy"
+    title: "The Battle of Trafalgar and Control of the Sea"
+    research_query: "The Battle of Trafalgar and Control of the Sea reliable historical sources dates figures"
+    visual_query: "The Battle of Trafalgar and Control of the Sea Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-12"
+    category: "map-battles-strategy"
+    title: "Why the Battle of Stalingrad Became a Turning Point"
+    research_query: "Why the Battle of Stalingrad Became a Turning Point reliable historical sources dates figures"
+    visual_query: "Why the Battle of Stalingrad Became a Turning Point Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-13"
+    category: "map-battles-strategy"
+    title: "The Geography Behind the Battle of Gettysburg"
+    research_query: "The Geography Behind the Battle of Gettysburg reliable historical sources dates figures"
+    visual_query: "The Geography Behind the Battle of Gettysburg Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-14"
+    category: "map-battles-strategy"
+    title: "How the American Revolution Spread Across the Colonies"
+    research_query: "How the American Revolution Spread Across the Colonies reliable historical sources dates figures"
+    visual_query: "How the American Revolution Spread Across the Colonies Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-15"
+    category: "map-battles-strategy"
+    title: "The Battle of Cannae: Hannibal's Encirclement"
+    research_query: "The Battle of Cannae: Hannibal's Encirclement reliable historical sources dates figures"
+    visual_query: "The Battle of Cannae: Hannibal's Encirclement Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-16"
+    category: "map-battles-strategy"
+    title: "How the Mongols Crossed the Eurasian Steppe"
+    research_query: "How the Mongols Crossed the Eurasian Steppe reliable historical sources dates figures"
+    visual_query: "How the Mongols Crossed the Eurasian Steppe Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-17"
+    category: "map-battles-strategy"
+    title: "The Battle of Agincourt and the Muddy Ground"
+    research_query: "The Battle of Agincourt and the Muddy Ground reliable historical sources dates figures"
+    visual_query: "The Battle of Agincourt and the Muddy Ground Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-18"
+    category: "map-battles-strategy"
+    title: "The Siege of Malta in 1565 Explained"
+    research_query: "The Siege of Malta in 1565 Explained reliable historical sources dates figures"
+    visual_query: "The Siege of Malta in 1565 Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-19"
+    category: "map-battles-strategy"
+    title: "How the Dutch Used Water as a Defence"
+    research_query: "How the Dutch Used Water as a Defence reliable historical sources dates figures"
+    visual_query: "How the Dutch Used Water as a Defence Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-20"
+    category: "map-battles-strategy"
+    title: "The Battle of Tours: What the Map Shows"
+    research_query: "The Battle of Tours: What the Map Shows reliable historical sources dates figures"
+    visual_query: "The Battle of Tours: What the Map Shows Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-21"
+    category: "map-battles-strategy"
+    title: "The Geography of the Gallipoli Campaign"
+    research_query: "The Geography of the Gallipoli Campaign reliable historical sources dates figures"
+    visual_query: "The Geography of the Gallipoli Campaign Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-22"
+    category: "map-battles-strategy"
+    title: "How the Battle of Midway Changed the Pacific War"
+    research_query: "How the Battle of Midway Changed the Pacific War reliable historical sources dates figures"
+    visual_query: "How the Battle of Midway Changed the Pacific War Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-23"
+    category: "map-battles-strategy"
+    title: "The Battle of the Somme: A Map Timeline"
+    research_query: "The Battle of the Somme: A Map Timeline reliable historical sources dates figures"
+    visual_query: "The Battle of the Somme: A Map Timeline Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-24"
+    category: "map-battles-strategy"
+    title: "Why the Khyber Pass Mattered to Empires"
+    research_query: "Why the Khyber Pass Mattered to Empires reliable historical sources dates figures"
+    visual_query: "Why the Khyber Pass Mattered to Empires Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-25"
+    category: "map-battles-strategy"
+    title: "The Chokepoints That Protected Constantinople"
+    research_query: "The Chokepoints That Protected Constantinople reliable historical sources dates figures"
+    visual_query: "The Chokepoints That Protected Constantinople Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-26"
+    category: "map-battles-strategy"
+    title: "How the English Channel Shaped Invasions"
+    research_query: "How the English Channel Shaped Invasions reliable historical sources dates figures"
+    visual_query: "How the English Channel Shaped Invasions Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-27"
+    category: "map-battles-strategy"
+    title: "The Battle of the Nile and Control of Egypt"
+    research_query: "The Battle of the Nile and Control of Egypt reliable historical sources dates figures"
+    visual_query: "The Battle of the Nile and Control of Egypt Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-28"
+    category: "map-battles-strategy"
+    title: "The Crossing of the Rubicon Explained"
+    research_query: "The Crossing of the Rubicon Explained reliable historical sources dates figures"
+    visual_query: "The Crossing of the Rubicon Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-29"
+    category: "map-battles-strategy"
+    title: "The Battle of Salamis: A Narrow Strait, a Huge Result"
+    research_query: "The Battle of Salamis: A Narrow Strait, a Huge Result reliable historical sources dates figures"
+    visual_query: "The Battle of Salamis: A Narrow Strait, a Huge Result Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-30"
+    category: "map-battles-strategy"
+    title: "How Geography Shaped the American Civil War"
+    research_query: "How Geography Shaped the American Civil War reliable historical sources dates figures"
+    visual_query: "How Geography Shaped the American Civil War Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-31"
+    category: "map-battles-strategy"
+    title: "The Siege of Jerusalem in 1099: Historical Context"
+    research_query: "The Siege of Jerusalem in 1099: Historical Context reliable historical sources dates figures"
+    visual_query: "The Siege of Jerusalem in 1099: Historical Context Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-32"
+    category: "map-battles-strategy"
+    title: "The Battle of Lepanto Explained on a Map"
+    research_query: "The Battle of Lepanto Explained on a Map reliable historical sources dates figures"
+    visual_query: "The Battle of Lepanto Explained on a Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-33"
+    category: "map-battles-strategy"
+    title: "How the Alps Shaped the Italian Campaigns"
+    research_query: "How the Alps Shaped the Italian Campaigns reliable historical sources dates figures"
+    visual_query: "How the Alps Shaped the Italian Campaigns Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-34"
+    category: "map-battles-strategy"
+    title: "The Winter War: Finland's Geography Explained"
+    research_query: "The Winter War: Finland's Geography Explained reliable historical sources dates figures"
+    visual_query: "The Winter War: Finland's Geography Explained Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-35"
+    category: "map-battles-strategy"
+    title: "The Battle of Kursk: The Salient on a Map"
+    research_query: "The Battle of Kursk: The Salient on a Map reliable historical sources dates figures"
+    visual_query: "The Battle of Kursk: The Salient on a Map Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-36"
+    category: "map-battles-strategy"
+    title: "The Long March: A Route Across China"
+    research_query: "The Long March: A Route Across China reliable historical sources dates figures"
+    visual_query: "The Long March: A Route Across China Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-37"
+    category: "map-battles-strategy"
+    title: "The Battle of Plassey and the Bengal River Network"
+    research_query: "The Battle of Plassey and the Bengal River Network reliable historical sources dates figures"
+    visual_query: "The Battle of Plassey and the Bengal River Network Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-38"
+    category: "map-battles-strategy"
+    title: "How the Panama Canal Changed Naval Strategy"
+    research_query: "How the Panama Canal Changed Naval Strategy reliable historical sources dates figures"
+    visual_query: "How the Panama Canal Changed Naval Strategy Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-39"
+    category: "map-battles-strategy"
+    title: "The Battle of Alesia: Caesar's Double Fortifications"
+    research_query: "The Battle of Alesia: Caesar's Double Fortifications reliable historical sources dates figures"
+    visual_query: "The Battle of Alesia: Caesar's Double Fortifications Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "map-battles-strategy-40"
+    category: "map-battles-strategy"
+    title: "Why the Strait of Hormuz Matters"
+    research_query: "Why the Strait of Hormuz Matters reliable historical sources dates figures"
+    visual_query: "Why the Strait of Hormuz Matters Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-01"
+    category: "vanished-places-mysteries"
+    title: "Rungholt: The Medieval City Swallowed by the Sea"
+    research_query: "Rungholt: The Medieval City Swallowed by the Sea reliable historical sources dates figures"
+    visual_query: "Rungholt: The Medieval City Swallowed by the Sea Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-02"
+    category: "vanished-places-mysteries"
+    title: "Centralia: The Town That Has Burned for Decades"
+    research_query: "Centralia: The Town That Has Burned for Decades reliable historical sources dates figures"
+    visual_query: "Centralia: The Town That Has Burned for Decades Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-03"
+    category: "vanished-places-mysteries"
+    title: "Pheasant Island: The Island That Changes Countries"
+    research_query: "Pheasant Island: The Island That Changes Countries reliable historical sources dates figures"
+    visual_query: "Pheasant Island: The Island That Changes Countries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-04"
+    category: "vanished-places-mysteries"
+    title: "The Lost Port City of Thonis-Heracleion"
+    research_query: "The Lost Port City of Thonis-Heracleion reliable historical sources dates figures"
+    visual_query: "The Lost Port City of Thonis-Heracleion Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-05"
+    category: "vanished-places-mysteries"
+    title: "The Mystery of the Abandoned City of Pripyat"
+    research_query: "The Mystery of the Abandoned City of Pripyat reliable historical sources dates figures"
+    visual_query: "The Mystery of the Abandoned City of Pripyat Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-06"
+    category: "vanished-places-mysteries"
+    title: "Why Cahokia Was Once North America's Biggest City"
+    research_query: "Why Cahokia Was Once North America's Biggest City reliable historical sources dates figures"
+    visual_query: "Why Cahokia Was Once North America's Biggest City Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-07"
+    category: "vanished-places-mysteries"
+    title: "The Vanished Norse Settlements of Greenland"
+    research_query: "The Vanished Norse Settlements of Greenland reliable historical sources dates figures"
+    visual_query: "The Vanished Norse Settlements of Greenland Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-08"
+    category: "vanished-places-mysteries"
+    title: "The Ancient City Buried Beneath Naples"
+    research_query: "The Ancient City Buried Beneath Naples reliable historical sources dates figures"
+    visual_query: "The Ancient City Buried Beneath Naples Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-09"
+    category: "vanished-places-mysteries"
+    title: "The Lost City of Helike and the Earthquake"
+    research_query: "The Lost City of Helike and the Earthquake reliable historical sources dates figures"
+    visual_query: "The Lost City of Helike and the Earthquake Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-10"
+    category: "vanished-places-mysteries"
+    title: "The Deserted Island of Hashima"
+    research_query: "The Deserted Island of Hashima reliable historical sources dates figures"
+    visual_query: "The Deserted Island of Hashima Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-11"
+    category: "vanished-places-mysteries"
+    title: "The Forgotten Roman City of Baiae Underwater"
+    research_query: "The Forgotten Roman City of Baiae Underwater reliable historical sources dates figures"
+    visual_query: "The Forgotten Roman City of Baiae Underwater Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-12"
+    category: "vanished-places-mysteries"
+    title: "Why the Aral Sea's Fishing Towns Became Deserted"
+    research_query: "Why the Aral Sea's Fishing Towns Became Deserted reliable historical sources dates figures"
+    visual_query: "Why the Aral Sea's Fishing Towns Became Deserted Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-13"
+    category: "vanished-places-mysteries"
+    title: "The Medieval Village Hidden Beneath a Reservoir"
+    research_query: "The Medieval Village Hidden Beneath a Reservoir reliable historical sources dates figures"
+    visual_query: "The Medieval Village Hidden Beneath a Reservoir Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-14"
+    category: "vanished-places-mysteries"
+    title: "The Lost City of Great Zimbabwe: What Remains"
+    research_query: "The Lost City of Great Zimbabwe: What Remains reliable historical sources dates figures"
+    visual_query: "The Lost City of Great Zimbabwe: What Remains Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-15"
+    category: "vanished-places-mysteries"
+    title: "The Mystery of the Nabataean City of Hegra"
+    research_query: "The Mystery of the Nabataean City of Hegra reliable historical sources dates figures"
+    visual_query: "The Mystery of the Nabataean City of Hegra Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-16"
+    category: "vanished-places-mysteries"
+    title: "The Sunken Village Beneath Lake Reschen"
+    research_query: "The Sunken Village Beneath Lake Reschen reliable historical sources dates figures"
+    visual_query: "The Sunken Village Beneath Lake Reschen Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-17"
+    category: "vanished-places-mysteries"
+    title: "The Abandoned Mining Town of Kolmanskop"
+    research_query: "The Abandoned Mining Town of Kolmanskop reliable historical sources dates figures"
+    visual_query: "The Abandoned Mining Town of Kolmanskop Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-18"
+    category: "vanished-places-mysteries"
+    title: "The Lost Trading City of Merv"
+    research_query: "The Lost Trading City of Merv reliable historical sources dates figures"
+    visual_query: "The Lost Trading City of Merv Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-19"
+    category: "vanished-places-mysteries"
+    title: "The Ancient City of Ani on the Borderlands"
+    research_query: "The Ancient City of Ani on the Borderlands reliable historical sources dates figures"
+    visual_query: "The Ancient City of Ani on the Borderlands Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-20"
+    category: "vanished-places-mysteries"
+    title: "The Ghost Town of Bodie, California"
+    research_query: "The Ghost Town of Bodie, California reliable historical sources dates figures"
+    visual_query: "The Ghost Town of Bodie, California Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-21"
+    category: "vanished-places-mysteries"
+    title: "The Ruins of Pompeii Beyond the Famous Story"
+    research_query: "The Ruins of Pompeii Beyond the Famous Story reliable historical sources dates figures"
+    visual_query: "The Ruins of Pompeii Beyond the Famous Story Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-22"
+    category: "vanished-places-mysteries"
+    title: "The Forgotten Port of Mahabalipuram"
+    research_query: "The Forgotten Port of Mahabalipuram reliable historical sources dates figures"
+    visual_query: "The Forgotten Port of Mahabalipuram Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-23"
+    category: "vanished-places-mysteries"
+    title: "The City That Moved: The Story of Famagusta"
+    research_query: "The City That Moved: The Story of Famagusta reliable historical sources dates figures"
+    visual_query: "The City That Moved: The Story of Famagusta Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-24"
+    category: "vanished-places-mysteries"
+    title: "The Lost Kingdom of Aksum's Ancient Centres"
+    research_query: "The Lost Kingdom of Aksum's Ancient Centres reliable historical sources dates figures"
+    visual_query: "The Lost Kingdom of Aksum's Ancient Centres Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-25"
+    category: "vanished-places-mysteries"
+    title: "The Abandoned Island of North Brother Island"
+    research_query: "The Abandoned Island of North Brother Island reliable historical sources dates figures"
+    visual_query: "The Abandoned Island of North Brother Island Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-26"
+    category: "vanished-places-mysteries"
+    title: "The Vanished Towns Along Route 66"
+    research_query: "The Vanished Towns Along Route 66 reliable historical sources dates figures"
+    visual_query: "The Vanished Towns Along Route 66 Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-27"
+    category: "vanished-places-mysteries"
+    title: "The Underwater Ruins of Pavlopetri"
+    research_query: "The Underwater Ruins of Pavlopetri reliable historical sources dates figures"
+    visual_query: "The Underwater Ruins of Pavlopetri Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-28"
+    category: "vanished-places-mysteries"
+    title: "The Mystery of the Green Children of Woolpit: Place and Legend"
+    research_query: "The Mystery of the Green Children of Woolpit: Place and Legend reliable historical sources dates figures"
+    visual_query: "The Mystery of the Green Children of Woolpit: Place and Legend Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-29"
+    category: "vanished-places-mysteries"
+    title: "The Forgotten City of Mohenjo-daro"
+    research_query: "The Forgotten City of Mohenjo-daro reliable historical sources dates figures"
+    visual_query: "The Forgotten City of Mohenjo-daro Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-30"
+    category: "vanished-places-mysteries"
+    title: "The Lost City of Vijayanagara"
+    research_query: "The Lost City of Vijayanagara reliable historical sources dates figures"
+    visual_query: "The Lost City of Vijayanagara Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-31"
+    category: "vanished-places-mysteries"
+    title: "The Abandoned Soviet City of Pyramiden"
+    research_query: "The Abandoned Soviet City of Pyramiden reliable historical sources dates figures"
+    visual_query: "The Abandoned Soviet City of Pyramiden Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-32"
+    category: "vanished-places-mysteries"
+    title: "The Sunken Churches of Lake Karymskoye"
+    research_query: "The Sunken Churches of Lake Karymskoye reliable historical sources dates figures"
+    visual_query: "The Sunken Churches of Lake Karymskoye Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-33"
+    category: "vanished-places-mysteries"
+    title: "The Disappearing Sandbar Border of the Bay of Fundy"
+    research_query: "The Disappearing Sandbar Border of the Bay of Fundy reliable historical sources dates figures"
+    visual_query: "The Disappearing Sandbar Border of the Bay of Fundy Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-34"
+    category: "vanished-places-mysteries"
+    title: "The Ruins of the Ancient City of Palmyra"
+    research_query: "The Ruins of the Ancient City of Palmyra reliable historical sources dates figures"
+    visual_query: "The Ruins of the Ancient City of Palmyra Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-35"
+    category: "vanished-places-mysteries"
+    title: "The Ghost Towns of the American Gold Rush"
+    research_query: "The Ghost Towns of the American Gold Rush reliable historical sources dates figures"
+    visual_query: "The Ghost Towns of the American Gold Rush Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-36"
+    category: "vanished-places-mysteries"
+    title: "The Forgotten Medieval City of Famagusta"
+    research_query: "The Forgotten Medieval City of Famagusta reliable historical sources dates figures"
+    visual_query: "The Forgotten Medieval City of Famagusta Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-37"
+    category: "vanished-places-mysteries"
+    title: "The Ancient Harbour of Caesarea Maritima"
+    research_query: "The Ancient Harbour of Caesarea Maritima reliable historical sources dates figures"
+    visual_query: "The Ancient Harbour of Caesarea Maritima Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-38"
+    category: "vanished-places-mysteries"
+    title: "The Vanished Settlements of the Silk Road"
+    research_query: "The Vanished Settlements of the Silk Road reliable historical sources dates figures"
+    visual_query: "The Vanished Settlements of the Silk Road Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-39"
+    category: "vanished-places-mysteries"
+    title: "The Lost City of Ubar: Legend and Archaeology"
+    research_query: "The Lost City of Ubar: Legend and Archaeology reliable historical sources dates figures"
+    visual_query: "The Lost City of Ubar: Legend and Archaeology Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "vanished-places-mysteries-40"
+    category: "vanished-places-mysteries"
+    title: "Why Some Villages Were Abandoned After Dams Were Built"
+    research_query: "Why Some Villages Were Abandoned After Dams Were Built reliable historical sources dates figures"
+    visual_query: "Why Some Villages Were Abandoned After Dams Were Built Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-01"
+    category: "historical-data-races"
+    title: "Largest Cities in the World: 1000 to Today"
+    research_query: "Largest Cities in the World: 1000 to Today reliable historical sources dates figures"
+    visual_query: "Largest Cities in the World: 1000 to Today Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-02"
+    category: "historical-data-races"
+    title: "The Longest-Lasting Empires in History"
+    research_query: "The Longest-Lasting Empires in History reliable historical sources dates figures"
+    visual_query: "The Longest-Lasting Empires in History Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-03"
+    category: "historical-data-races"
+    title: "The World's Biggest Economies Through Time"
+    research_query: "The World's Biggest Economies Through Time reliable historical sources dates figures"
+    visual_query: "The World's Biggest Economies Through Time Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-04"
+    category: "historical-data-races"
+    title: "How the World's Population Grew Over 2,000 Years"
+    research_query: "How the World's Population Grew Over 2,000 Years reliable historical sources dates figures"
+    visual_query: "How the World's Population Grew Over 2,000 Years Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-05"
+    category: "historical-data-races"
+    title: "The Deepest Points in Every Ocean vs Mount Everest"
+    research_query: "The Deepest Points in Every Ocean vs Mount Everest reliable historical sources dates figures"
+    visual_query: "The Deepest Points in Every Ocean vs Mount Everest Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-06"
+    category: "historical-data-races"
+    title: "The Tallest Buildings Through History"
+    research_query: "The Tallest Buildings Through History reliable historical sources dates figures"
+    visual_query: "The Tallest Buildings Through History Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-07"
+    category: "historical-data-races"
+    title: "The World's Busiest Ports Through the Centuries"
+    research_query: "The World's Busiest Ports Through the Centuries reliable historical sources dates figures"
+    visual_query: "The World's Busiest Ports Through the Centuries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-08"
+    category: "historical-data-races"
+    title: "The Largest Armies in Recorded History: What We Know"
+    research_query: "The Largest Armies in Recorded History: What We Know reliable historical sources dates figures"
+    visual_query: "The Largest Armies in Recorded History: What We Know Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-09"
+    category: "historical-data-races"
+    title: "The Longest Rivers Ranked by Different Measurements"
+    research_query: "The Longest Rivers Ranked by Different Measurements reliable historical sources dates figures"
+    visual_query: "The Longest Rivers Ranked by Different Measurements Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-10"
+    category: "historical-data-races"
+    title: "The World's Most Populous Islands"
+    research_query: "The World's Most Populous Islands reliable historical sources dates figures"
+    visual_query: "The World's Most Populous Islands Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-11"
+    category: "historical-data-races"
+    title: "How Literacy Rates Changed Around the World"
+    research_query: "How Literacy Rates Changed Around the World reliable historical sources dates figures"
+    visual_query: "How Literacy Rates Changed Around the World Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-12"
+    category: "historical-data-races"
+    title: "The Growth of Railways Across Continents"
+    research_query: "The Growth of Railways Across Continents reliable historical sources dates figures"
+    visual_query: "The Growth of Railways Across Continents Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-13"
+    category: "historical-data-races"
+    title: "The World's Largest Lakes Through Geological Time"
+    research_query: "The World's Largest Lakes Through Geological Time reliable historical sources dates figures"
+    visual_query: "The World's Largest Lakes Through Geological Time Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-14"
+    category: "historical-data-races"
+    title: "The Most Spoken Languages Through History"
+    research_query: "The Most Spoken Languages Through History reliable historical sources dates figures"
+    visual_query: "The Most Spoken Languages Through History Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-15"
+    category: "historical-data-races"
+    title: "The Expansion of World Trade Routes"
+    research_query: "The Expansion of World Trade Routes reliable historical sources dates figures"
+    visual_query: "The Expansion of World Trade Routes Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-16"
+    category: "historical-data-races"
+    title: "The Biggest Naval Powers Through the Ages"
+    research_query: "The Biggest Naval Powers Through the Ages reliable historical sources dates figures"
+    visual_query: "The Biggest Naval Powers Through the Ages Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-17"
+    category: "historical-data-races"
+    title: "The World's Highest Mountain Peaks Compared"
+    research_query: "The World's Highest Mountain Peaks Compared reliable historical sources dates figures"
+    visual_query: "The World's Highest Mountain Peaks Compared Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-18"
+    category: "historical-data-races"
+    title: "How Life Expectancy Changed Over Centuries"
+    research_query: "How Life Expectancy Changed Over Centuries reliable historical sources dates figures"
+    visual_query: "How Life Expectancy Changed Over Centuries Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-19"
+    category: "historical-data-races"
+    title: "The Largest National Parks in the World"
+    research_query: "The Largest National Parks in the World reliable historical sources dates figures"
+    visual_query: "The Largest National Parks in the World Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-20"
+    category: "historical-data-races"
+    title: "The Fastest-Growing Cities of the 20th Century"
+    research_query: "The Fastest-Growing Cities of the 20th Century reliable historical sources dates figures"
+    visual_query: "The Fastest-Growing Cities of the 20th Century Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-21"
+    category: "historical-data-races"
+    title: "The World's Longest Bridges Through Time"
+    research_query: "The World's Longest Bridges Through Time reliable historical sources dates figures"
+    visual_query: "The World's Longest Bridges Through Time Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-22"
+    category: "historical-data-races"
+    title: "The Largest Deserts: A Size Comparison"
+    research_query: "The Largest Deserts: A Size Comparison reliable historical sources dates figures"
+    visual_query: "The Largest Deserts: A Size Comparison Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-23"
+    category: "historical-data-races"
+    title: "The History of Global Shipping Routes"
+    research_query: "The History of Global Shipping Routes reliable historical sources dates figures"
+    visual_query: "The History of Global Shipping Routes Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-24"
+    category: "historical-data-races"
+    title: "How the Price of Gold Changed Over a Century"
+    research_query: "How the Price of Gold Changed Over a Century reliable historical sources dates figures"
+    visual_query: "How the Price of Gold Changed Over a Century Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-25"
+    category: "historical-data-races"
+    title: "The World's Most Visited Cities Over Time"
+    research_query: "The World's Most Visited Cities Over Time reliable historical sources dates figures"
+    visual_query: "The World's Most Visited Cities Over Time Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-26"
+    category: "historical-data-races"
+    title: "The Longest Reigning Monarchs in History"
+    research_query: "The Longest Reigning Monarchs in History reliable historical sources dates figures"
+    visual_query: "The Longest Reigning Monarchs in History Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-27"
+    category: "historical-data-races"
+    title: "The World's Largest Airports by Area"
+    research_query: "The World's Largest Airports by Area reliable historical sources dates figures"
+    visual_query: "The World's Largest Airports by Area Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-28"
+    category: "historical-data-races"
+    title: "How Renewable Energy Grew Around the World"
+    research_query: "How Renewable Energy Grew Around the World reliable historical sources dates figures"
+    visual_query: "How Renewable Energy Grew Around the World Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-29"
+    category: "historical-data-races"
+    title: "The Timeline of Major Pandemics in Recorded History"
+    research_query: "The Timeline of Major Pandemics in Recorded History reliable historical sources dates figures"
+    visual_query: "The Timeline of Major Pandemics in Recorded History Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-30"
+    category: "historical-data-races"
+    title: "The World's Biggest Dams Compared"
+    research_query: "The World's Biggest Dams Compared reliable historical sources dates figures"
+    visual_query: "The World's Biggest Dams Compared Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-31"
+    category: "historical-data-races"
+    title: "The Oldest Universities Still Operating"
+    research_query: "The Oldest Universities Still Operating reliable historical sources dates figures"
+    visual_query: "The Oldest Universities Still Operating Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-32"
+    category: "historical-data-races"
+    title: "The World's Longest Tunnels Compared"
+    research_query: "The World's Longest Tunnels Compared reliable historical sources dates figures"
+    visual_query: "The World's Longest Tunnels Compared Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-33"
+    category: "historical-data-races"
+    title: "The Most Enduring Written Languages"
+    research_query: "The Most Enduring Written Languages reliable historical sources dates figures"
+    visual_query: "The Most Enduring Written Languages Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-34"
+    category: "historical-data-races"
+    title: "The Growth of the Internet Across the World"
+    research_query: "The Growth of the Internet Across the World reliable historical sources dates figures"
+    visual_query: "The Growth of the Internet Across the World Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-35"
+    category: "historical-data-races"
+    title: "The World's Largest Canyons Compared"
+    research_query: "The World's Largest Canyons Compared reliable historical sources dates figures"
+    visual_query: "The World's Largest Canyons Compared Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-36"
+    category: "historical-data-races"
+    title: "The History of Global Coffee Production"
+    research_query: "The History of Global Coffee Production reliable historical sources dates figures"
+    visual_query: "The History of Global Coffee Production Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-37"
+    category: "historical-data-races"
+    title: "The World's Most Populous Metropolitan Areas"
+    research_query: "The World's Most Populous Metropolitan Areas reliable historical sources dates figures"
+    visual_query: "The World's Most Populous Metropolitan Areas Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-38"
+    category: "historical-data-races"
+    title: "The Evolution of Container Shipping"
+    research_query: "The Evolution of Container Shipping reliable historical sources dates figures"
+    visual_query: "The Evolution of Container Shipping Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-39"
+    category: "historical-data-races"
+    title: "The Largest Active Volcanoes Compared"
+    research_query: "The Largest Active Volcanoes Compared reliable historical sources dates figures"
+    visual_query: "The Largest Active Volcanoes Compared Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
+  - id: "historical-data-races-40"
+    category: "historical-data-races"
+    title: "How Global Sea Levels Changed Since 1880"
+    research_query: "How Global Sea Levels Changed Since 1880 reliable historical sources dates figures"
+    visual_query: "How Global Sea Levels Changed Since 1880 Wikimedia Commons map historical photograph"
+    status: idea
+    fact_check_required: true
