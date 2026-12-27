@@ -1,0 +1,35 @@
+# Edit this file for each new Short. Verify all factual claims and sources before upload.
+topic: "Why Greenland Looks Bigger Than Africa"
+title: "The Mercator Map Trick That Makes Greenland Look Huge"
+description: >-
+  Maps can distort our sense of scale. Here's why the Mercator projection
+  makes Greenland look enormous—and what the real area comparison tells us.
+tags:
+  - geography
+  - maps
+  - history
+  - world facts
+  - shorts
+narration: >-
+  Look at most world maps and Greenland seems almost as big as Africa.
+  But that's a trick of the map, not the planet. The Mercator projection
+  stretches land near the poles so that directions stay useful for navigation.
+  Greenland is about 2.2 million square kilometres. Africa is about 30.4 million.
+  That means Africa is roughly fourteen times larger. So the next time a world
+  map surprises you, remember: every flat map makes compromises. The Earth is
+  round, and scale matters.
+scenes:
+  - heading: "THE MAP TRICK"
+    caption: "Greenland looks enormous on many familiar world maps."
+  - heading: "THE PROJECTION"
+    caption: "Mercator stretches areas farther from the equator."
+  - heading: "THE REAL SCALE"
+    caption: "Africa is roughly fourteen times larger than Greenland."
+voice:
+  provider: "elevenlabs"
+  voice_id: null
+video:
+  target_seconds: 45
+  width: 1080
+  height: 1920
+  privacy_status: "private"
