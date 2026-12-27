@@ -231,15 +231,35 @@ async function publish(ep,media,credits) {
  catch(e) { console.warn("Video uploaded but thumbnail API failed: "+e.message); }
  return res.data;
 }
+function topicKey(value) {
+ return String(value||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(function(w){return w.length>2&&!["the","and","with","from","into","how","why","what","when","where","compared","comparison","explained","real","true"].includes(w);}).join(" ");
+}
+function topicSimilarity(a,b) {
+ const aa=new Set(topicKey(a).split(/\s+/).filter(Boolean)),bb=new Set(topicKey(b).split(/\s+/).filter(Boolean));
+ if(!aa.size||!bb.size)return 0;
+ let intersection=0;aa.forEach(function(w){if(bb.has(w))intersection++;});
+ return intersection/Math.min(aa.size,bb.size);
+}
+function wasAlreadyCovered(candidate,state) {
+ const history=Array.isArray(state.published_topics)?state.published_topics:[];
+ const prior=history.flatMap(function(x){return [x.topic_title,x.video_title];}).filter(Boolean);
+ if(state.last_topic_id)prior.push(state.last_topic_title||"");
+ if(state.last_video_title)prior.push(state.last_video_title);
+ const key=topicKey(candidate);
+ return prior.some(function(title){return topicKey(title)===key||topicSimilarity(candidate,title)>=0.78;});
+}
 async function main() {
  fs.mkdirSync(OUT,{recursive:true});
  const stateFile=path.join(ROOT,"schedule-state.json"),state=fs.existsSync(stateFile)?JSON.parse(fs.readFileSync(stateFile,"utf8")):{last_published_at:null,used_topic_ids:[]};
  if(state.last_published_at&&Date.now()-Date.parse(state.last_published_at)<48*3600000){console.log("Not due: 48-hour minimum interval enforced.");return;}
  const topics=YAML.parse(fs.readFileSync(path.join(ROOT,"topics.yml"),"utf8")).topics;
- const used=new Set(state.used_topic_ids||[]),topic=topics.find(function(t){return !used.has(t.id);});
- if(!topic)throw new Error("All backlog topics used; add more topics.");
- console.log("Researching next topic: "+topic.title);
- const episode=await research(topic),world=getWorld(),assets=[],credits=[];
+ const used=new Set(state.used_topic_ids||[]);
+ const topic=topics.find(function(t){return !used.has(t.id)&&!wasAlreadyCovered(t.title,state);});
+ if(!topic)throw new Error("No unused, non-repeating topics remain in the backlog. Add new topics before the next upload.");
+ console.log("Researching next topic (duplicate check passed): "+topic.title);
+ const episode=await research(topic);
+ if(wasAlreadyCovered(episode.title,state))throw new Error("Generated video title is too similar to a previously published topic; upload stopped to prevent repetition.");
+ const world=getWorld(),assets=[],credits=[];
  for(let i=0;i<episode.scenes.length;i++){
   const query=episode.scenes[i].visual_query||topic.title;
   const coverr=await coverrAsset(query,path.join(OUT,"coverr-"+(i+1)+".jpg"),i+1);
@@ -249,8 +269,11 @@ async function main() {
  }
  if(credits.length<2)throw new Error("Fewer than two usable Coverr/Wikimedia visuals found; upload stopped.");
  const media=await render(episode,world,assets),uploaded=await publish(episode,media,credits);
- state.last_published_at=new Date().toISOString();state.last_video_id=uploaded.id;state.last_topic_id=topic.id;
- state.used_topic_ids=(state.used_topic_ids||[]).concat([topic.id]);
+ state.last_published_at=new Date().toISOString();state.last_video_id=uploaded.id;state.last_topic_id=topic.id;state.last_topic_title=topic.title;state.last_video_title=episode.title;
+ state.used_topic_ids=Array.from(new Set((state.used_topic_ids||[]).concat([topic.id])));
+ state.published_topics=Array.isArray(state.published_topics)?state.published_topics:[];
+ state.published_topics.push({topic_id:topic.id,topic_title:topic.title,video_title:episode.title,video_id:uploaded.id,published_at:state.last_published_at});
+
  fs.writeFileSync(stateFile,JSON.stringify(state,null,2)+"\n");
  fs.writeFileSync(path.join(OUT,"episode.json"),JSON.stringify({topic:topic,episode:episode,asset_credits:credits,video_id:uploaded.id},null,2));
  console.log("Published public Short: https://youtube.com/shorts/"+uploaded.id);
